@@ -30,23 +30,32 @@ export default function VendorReportsPage() {
             const { jsPDF } = await import('jspdf');
             const canvas = await html2canvas(input, { 
                 scale: 2,
-                backgroundColor: null, // Use transparent background for canvas
+                logging: false,
+                useCORS: true,
+                backgroundColor: '#ffffff'
              });
             const imgData = canvas.toDataURL('image/png');
             const pdf = new jsPDF('p', 'px', 'a4');
             const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+
             const canvasWidth = canvas.width;
             const canvasHeight = canvas.height;
             const ratio = canvasWidth / canvasHeight;
-            const width = pdfWidth;
-            const height = width / ratio;
 
-            let finalHeight = height;
-            if(height > pdf.internal.pageSize.getHeight()) {
-                finalHeight = pdf.internal.pageSize.getHeight();
+            let finalWidth = pdfWidth - 40; // with padding
+            let finalHeight = finalWidth / ratio;
+            
+            if (finalHeight > pdfHeight - 40) {
+              finalHeight = pdfHeight - 40;
+              finalWidth = finalHeight * ratio;
             }
 
-            pdf.addImage(imgData, 'PNG', 0, 0, width, finalHeight);
+            const x = (pdfWidth - finalWidth) / 2;
+            const y = (pdfHeight - finalHeight) / 2;
+
+
+            pdf.addImage(imgData, 'PNG', x, y, finalWidth, finalHeight);
             pdf.save(`sales-report-${reportData.period.toLowerCase().replace(' ', '-')}.pdf`);
         }
     };
@@ -108,60 +117,70 @@ export default function VendorReportsPage() {
                 <CardContent>
                     <div className="bg-muted p-8 border-2 border-dashed rounded-lg">
                         {/* PDF Preview */}
-                        <div ref={pdfRef} className="w-full max-w-2xl mx-auto bg-white text-gray-800 shadow-2xl rounded-lg font-sans flex flex-col min-h-[595px]"> {/* A4 paper aspect ratio approx, using min-height */}
+                        <div ref={pdfRef} className="w-[595px] h-[842px] mx-auto bg-white text-gray-900 font-sans p-10 flex flex-col shadow-2xl">
                             {/* PDF Header */}
-                            <div className="bg-primary p-8 rounded-t-lg flex justify-between items-center">
+                            <header className="flex justify-between items-center pb-6 border-b-2 border-gray-100">
                                 <div>
-                                    <h1 className="text-3xl font-bold text-primary-foreground font-headline">Pizza Palace</h1>
-                                    <p className="text-sm text-primary-foreground/80">Sales Report</p>
+                                    <h1 className="text-3xl font-bold text-primary">Pizza Palace</h1>
+                                    <p className="text-sm text-gray-500">Sales Report</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="font-semibold text-primary-foreground text-lg">{reportData.period}</p>
+                                    <p className="font-semibold text-lg text-gray-700">{reportData.period}</p>
                                 </div>
-                            </div>
+                            </header>
 
                             {/* PDF Body */}
-                            <div className="p-8 space-y-8 flex-grow">
+                            <main className="flex-grow pt-8 space-y-12">
                                 <div>
-                                    <h2 className="text-xl font-bold text-primary border-b-2 border-primary/20 pb-2 mb-4">Sales Summary</h2>
-                                    <div className="grid grid-cols-3 gap-4 text-center">
-                                        <div>
-                                            <p className="text-gray-500 text-sm">Total Revenue</p>
-                                            <p className="font-bold text-3xl text-gray-700">${reportData.totalRevenue.toFixed(2)}</p>
+                                    <h2 className="text-xl font-semibold text-gray-800 mb-4">Sales Summary</h2>
+                                    <div className="grid grid-cols-3 gap-6 text-center">
+                                        <div className="bg-gray-50 p-4 rounded-lg">
+                                            <p className="text-gray-500 text-sm font-medium">Total Revenue</p>
+                                            <p className="font-bold text-2xl text-green-600 mt-1">${reportData.totalRevenue.toFixed(2)}</p>
                                         </div>
-                                        <div>
-                                            <p className="text-gray-500 text-sm">Total Orders</p>
-                                            <p className="font-bold text-3xl text-gray-700">{reportData.totalOrders}</p>
+                                        <div className="bg-gray-50 p-4 rounded-lg">
+                                            <p className="text-gray-500 text-sm font-medium">Total Orders</p>
+                                            <p className="font-bold text-2xl text-blue-600 mt-1">{reportData.totalOrders}</p>
                                         </div>
-                                        <div>
-                                            <p className="text-gray-500 text-sm">Avg. Order Value</p>
-                                            <p className="font-bold text-3xl text-gray-700">${reportData.averageOrderValue.toFixed(2)}</p>
+                                        <div className="bg-gray-50 p-4 rounded-lg">
+                                            <p className="text-gray-500 text-sm font-medium">Avg. Order Value</p>
+                                            <p className="font-bold text-2xl text-yellow-600 mt-1">${reportData.averageOrderValue.toFixed(2)}</p>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <h2 className="text-xl font-bold text-primary border-b-2 border-primary/20 pb-2 mb-4">Best Selling Items</h2>
-                                    <ul className="space-y-3">
-                                        {reportData.bestSellingItems.map(item => (
-                                           <li key={item.name} className="flex justify-between items-center bg-gray-50 p-4 rounded-lg border border-gray-200">
-                                               <span className="font-medium text-gray-800">{item.name}</span>
-                                               <span className="font-mono bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-semibold">{item.quantity} sold</span>
-                                           </li>
-                                        ))}
-                                    </ul>
+                                    <h2 className="text-xl font-semibold text-gray-800 mb-4">Best-Selling Items</h2>
+                                    <div className="border border-gray-200 rounded-lg">
+                                        <table className="w-full text-left">
+                                            <thead>
+                                                <tr className="bg-gray-50 border-b border-gray-200">
+                                                    <th className="p-3 font-semibold text-sm">Item</th>
+                                                    <th className="p-3 font-semibold text-sm text-right">Quantity Sold</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {reportData.bestSellingItems.map((item, index) => (
+                                                   <tr key={item.name} className={`border-b border-gray-100 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}>
+                                                       <td className="p-3 font-medium text-gray-700">{item.name}</td>
+                                                       <td className="p-3 font-mono text-gray-700 font-semibold text-right">{item.quantity}</td>
+                                                   </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
 
-                                <div className="text-sm text-gray-500 pt-4">
-                                    <p className="font-semibold">Vendor Address:</p>
-                                    <p>No 20 emirs palace road</p>
+                                <div>
+                                    <p className="font-semibold text-sm text-gray-600">Vendor Address:</p>
+                                    <p className="text-gray-500 text-sm">No 20 emirs palace road</p>
                                 </div>
-                            </div>
+                            </main>
 
                             {/* PDF Footer */}
-                            <div className="bg-gray-100 text-gray-500 p-4 rounded-b-lg text-center text-xs mt-auto">
+                            <footer className="w-full text-center text-gray-400 text-xs pt-6 mt-auto border-t border-gray-100">
                                 <p>Powered by <span className="font-bold text-primary">Devflux</span></p>
-                            </div>
+                            </footer>
                         </div>
                     </div>
                 </CardContent>
