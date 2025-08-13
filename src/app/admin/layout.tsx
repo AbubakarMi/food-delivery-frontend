@@ -13,7 +13,9 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter
+  SidebarFooter,
+  SidebarTrigger,
+  SidebarInset,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -23,14 +25,13 @@ import {
   CreditCard,
   Settings,
   User as UserIcon,
-  LogOut
+  LogOut,
+  PanelLeft,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SidebarInset } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
 import LogoutDialog from '@/components/logout-dialog';
 
 function AdminSidebar() {
@@ -39,7 +40,6 @@ function AdminSidebar() {
   const router = useRouter();
   const { toast } = useToast();
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
-
 
   const handleLogout = () => {
     try {
@@ -67,10 +67,13 @@ function AdminSidebar() {
   return (
     <>
     <Sidebar collapsible="icon">
-      <SidebarHeader>
+      <SidebarHeader className="flex items-center justify-between">
         <Link href="/admin/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
           Admin Panel
         </Link>
+         <div className="group-data-[collapsible=icon]:hidden">
+            <SidebarTrigger />
+        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
@@ -152,6 +155,14 @@ export default function AdminLayout({
         <AdminSidebar />
         <SidebarInset>
           <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
+            <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
+                <Link href="/admin/dashboard" className="font-bold text-xl text-primary font-headline">
+                  Admin
+                </Link>
+                <SidebarTrigger>
+                    <PanelLeft/>
+                </SidebarTrigger>
+            </header>
             <main className="flex-grow">{children}</main>
             <footer className="text-center text-xs text-muted-foreground pt-8">
               <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
