@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -12,6 +13,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import LogoutDialog from '@/components/logout-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 const availableDeliveries = [
   { id: 'DEL001', restaurant: 'Pizza Palace', destination: '123 Main St', distance: '2.5 km' },
@@ -26,13 +29,21 @@ const deliveryHistory = [
 export default function RiderDashboardPage() {
   const { user, logout } = useAuth();
   const router = useRouter();
+  const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
   const handleLogout = () => {
-    logout();
-    router.push('/login');
+    try {
+        logout();
+        toast({ title: "Logged Out", description: "You have been successfully logged out." });
+        router.push('/login');
+    } catch (e: any) {
+        toast({ title: "Logout Failed", description: e.message, variant: 'destructive'});
+    }
   }
 
   return (
+    <>
     <div className="bg-primary/5 min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="container mx-auto">
         {/* Header */}
@@ -58,7 +69,7 @@ export default function RiderDashboardPage() {
                     <span className="sr-only">Account</span>
                 </Link>
              </Button>
-             <Button variant="outline" size="icon" onClick={handleLogout}>
+             <Button variant="outline" size="icon" onClick={() => setShowLogoutDialog(true)}>
                 <Power className="h-5 w-5"/>
                 <span className="sr-only">Logout</span>
             </Button>
@@ -129,5 +140,11 @@ export default function RiderDashboardPage() {
 
       </div>
     </div>
+    <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }

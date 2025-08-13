@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
@@ -31,14 +31,17 @@ import { SidebarInset } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import LogoutDialog from '@/components/logout-dialog';
 
 function AdminSidebar() {
   const pathname = usePathname();
   const { logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
-  const handleLogout = async () => {
+
+  const handleLogout = () => {
     try {
       logout();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
@@ -62,6 +65,7 @@ function AdminSidebar() {
   ];
 
   return (
+    <>
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <Link href="/admin/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
@@ -98,7 +102,7 @@ function AdminSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
-                <SidebarMenuButton onClick={handleLogout} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <SidebarMenuButton onClick={() => setShowLogoutDialog(true)} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
                     <LogOut/>
                     <span>Log Out</span>
                 </SidebarMenuButton>
@@ -106,6 +110,12 @@ function AdminSidebar() {
          </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
+    <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }
 

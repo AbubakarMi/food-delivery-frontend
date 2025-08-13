@@ -3,7 +3,7 @@
 
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { User, MapPin, CreditCard, History, LogOut, Edit, Trash2, PlusCircle, RefreshCw } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import LogoutDialog from '@/components/logout-dialog';
 
 const addresses = [
     { id: 1, type: 'Home', line1: '123 Foodie Lane', city: 'Flavor Town', zip: '12345' },
@@ -31,6 +32,8 @@ export default function AccountPage() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
 
   useEffect(() => {
     if (!loading && !user) {
@@ -38,7 +41,7 @@ export default function AccountPage() {
     }
   }, [user, loading, router]);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     try {
       logout();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
@@ -69,6 +72,7 @@ export default function AccountPage() {
   }
 
   return (
+    <>
     <div className="bg-primary/5 min-h-screen">
         <div className="container mx-auto px-4 py-12">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
@@ -89,7 +93,7 @@ export default function AccountPage() {
                             </Button>
                         </CardContent>
                         <CardFooter>
-                             <Button onClick={handleLogout} variant="destructive" className="w-full">
+                             <Button onClick={() => setShowLogoutDialog(true)} variant="destructive" className="w-full">
                                 <LogOut className="mr-2"/> Log Out
                             </Button>
                         </CardFooter>
@@ -174,5 +178,11 @@ export default function AccountPage() {
             </div>
         </div>
     </div>
+     <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }

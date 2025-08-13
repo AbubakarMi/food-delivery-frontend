@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { Loader2, LogOut, User as UserIcon } from 'lucide-react';
@@ -32,6 +32,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useSidebar } from '@/hooks/use-sidebar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import LogoutDialog from '@/components/logout-dialog';
 
 function VendorSidebar() {
   const pathname = usePathname();
@@ -39,8 +40,9 @@ function VendorSidebar() {
   const { user, logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     try {
       logout();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
@@ -63,6 +65,7 @@ function VendorSidebar() {
   ];
 
   return (
+    <>
     <Sidebar>
       <SidebarHeader className="group-data-[collapsible=icon]:justify-center">
         <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
@@ -102,7 +105,7 @@ function VendorSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={handleLogout} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+            <SidebarMenuButton onClick={() => setShowLogoutDialog(true)} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
                 <LogOut/>
                 <span>Log Out</span>
             </SidebarMenuButton>
@@ -121,6 +124,12 @@ function VendorSidebar() {
         </div>
       </SidebarFooter>
     </Sidebar>
+    <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }
 
