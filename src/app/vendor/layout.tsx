@@ -35,6 +35,106 @@ import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
 
 
+function VendorSidebar() {
+  const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
+  const handleLogout = () => {
+    try {
+      logout();
+      toast({ title: "Logged Out", description: "You have been successfully logged out." });
+      router.push('/');
+    } catch (error: any) {
+      toast({
+        title: "Logout Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const menuItems = [
+    { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/vendor/orders', label: 'Orders', icon: ClipboardList },
+    { href: '/vendor/menu', label: 'Menu', icon: BookOpen },
+    { href: '/vendor/reports', label: 'Reports', icon: BarChart3 },
+    { href: '/vendor/settings', label: 'Settings', icon: Settings },
+  ];
+
+  return (
+    <>
+    <Sidebar>
+      <SidebarHeader className="group-data-[collapsible=icon]:justify-center">
+        <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
+          Vendor Portal
+        </Link>
+        <div className="group-data-[collapsible=icon]:hidden">
+          <SidebarTrigger />
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith(item.href)}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter>
+        <Separator className="my-2" />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
+              <Link href="/account">
+                <UserIcon/>
+                <span>Account</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={() => setShowLogoutDialog(true)} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <LogOut/>
+                <span>Log Out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        <Separator className="my-2" />
+         <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center">
+            <Avatar className="h-8 w-8">
+                <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar"/>
+                <AvatarFallback>V</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+                <span className="font-semibold text-sm">{user?.displayName || 'Vendor'}</span>
+                <span className="text-xs text-muted-foreground">Vendor</span>
+            </div>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
+    <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
+  );
+}
+
+
 export default function VendorLayout({
   children,
 }: {
@@ -58,105 +158,6 @@ export default function VendorLayout({
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
       </div>
-    );
-  }
-
-  function VendorSidebar() {
-    const pathname = usePathname();
-    const { toggleSidebar } = useSidebar();
-    const { user, logout } = useAuth();
-    const router = useRouter();
-    const { toast } = useToast();
-    const [showLogoutDialog, setShowLogoutDialog] = useState(false);
-  
-    const handleLogout = () => {
-      try {
-        logout();
-        toast({ title: "Logged Out", description: "You have been successfully logged out." });
-        router.push('/');
-      } catch (error: any) {
-        toast({
-          title: "Logout Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      }
-    };
-  
-    const menuItems = [
-      { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { href: '/vendor/orders', label: 'Orders', icon: ClipboardList },
-      { href: '/vendor/menu', label: 'Menu', icon: BookOpen },
-      { href: '/vendor/reports', label: 'Reports', icon: BarChart3 },
-      { href: '/vendor/settings', label: 'Settings', icon: Settings },
-    ];
-  
-    return (
-      <>
-      <Sidebar>
-        <SidebarHeader className="group-data-[collapsible=icon]:justify-center">
-          <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
-            Vendor Portal
-          </Link>
-          <div className="group-data-[collapsible=icon]:hidden">
-            <SidebarTrigger />
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            {menuItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname.startsWith(item.href)}
-                  tooltip={item.label}
-                >
-                  <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter>
-          <Separator className="my-2" />
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
-                <Link href="/account">
-                  <UserIcon/>
-                  <span>Account</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => setShowLogoutDialog(true)} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
-                  <LogOut/>
-                  <span>Log Out</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-          <Separator className="my-2" />
-           <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center">
-              <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar"/>
-                  <AvatarFallback>V</AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                  <span className="font-semibold text-sm">{user?.displayName || 'Vendor'}</span>
-                  <span className="text-xs text-muted-foreground">Vendor</span>
-              </div>
-          </div>
-        </SidebarFooter>
-      </Sidebar>
-      <LogoutDialog 
-          open={showLogoutDialog} 
-          onOpenChange={setShowLogoutDialog}
-          onConfirm={handleLogout}
-        />
-      </>
     );
   }
 
