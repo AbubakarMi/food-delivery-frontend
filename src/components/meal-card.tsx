@@ -34,7 +34,7 @@ export default function MealCard({ meal }: MealCardProps) {
         </div>
       </CardHeader>
       <CardContent className="p-4 flex-grow">
-        <CardTitle className="text-lg font-semibold font-headline">{meal.name}</CardTitle>
+        <CardTitle as="h3" className="text-lg font-semibold font-headline">{meal.name}</CardTitle>
         <p className="text-primary font-bold text-lg mt-2">
             ${meal.price.toFixed(2)}
         </p>

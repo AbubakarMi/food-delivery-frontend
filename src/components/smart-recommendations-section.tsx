@@ -47,7 +47,7 @@ export default function SmartRecommendationsSection() {
         <div className="mx-auto bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center -mt-12 shadow-lg">
           <Wand2 className="h-8 w-8" />
         </div>
-        <CardTitle className="font-headline text-3xl mt-4">For You</CardTitle>
+        <CardTitle as="h2" className="font-headline text-3xl mt-4">For You</CardTitle>
         <p className="text-muted-foreground">
           Let our AI find your next favorite meal!
         </p>

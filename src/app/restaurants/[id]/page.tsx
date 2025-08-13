@@ -68,7 +68,7 @@ export default function RestaurantPage({ params }: RestaurantPageProps) {
         <TabsContent value="reviews" className="mt-8">
           <Card>
             <CardHeader>
-              <CardTitle>Customer Reviews</CardTitle>
+              <CardTitle as="h2">Customer Reviews</CardTitle>
               <CardDescription>What people are saying about {restaurant.name}.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -99,7 +99,7 @@ export default function RestaurantPage({ params }: RestaurantPageProps) {
 
         <TabsContent value="info" className="mt-8">
           <Card>
-            <CardHeader><CardTitle>Restaurant Information</CardTitle></CardHeader>
+            <CardHeader><CardTitle as="h2">Restaurant Information</CardTitle></CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <h3 className="font-semibold">Cuisine</h3>

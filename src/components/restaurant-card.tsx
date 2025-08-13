@@ -52,7 +52,7 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
           </Button>
         </div>
         <CardHeader>
-          <CardTitle className="font-headline tracking-tight text-xl">{restaurant.name}</CardTitle>
+          <CardTitle as="h3" className="font-headline tracking-tight text-xl">{restaurant.name}</CardTitle>
           <div className="flex items-center gap-4 text-sm text-muted-foreground pt-1">
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 text-yellow-400 fill-current" />
