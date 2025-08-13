@@ -1,15 +1,18 @@
+
 'use client';
 
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { MapPin, CreditCard, Gift, Bike, Loader2 } from "lucide-react";
+import { MapPin, CreditCard, Gift, Bike, Loader2, Wallet, Car, MessageSquare } from "lucide-react";
 import Image from "next/image";
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Textarea } from '@/components/ui/textarea';
 
 const orderItems = [
     { id: 1, name: "Margherita Pizza", price: 12.99, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "pizza slice" },
@@ -19,6 +22,7 @@ const orderItems = [
 export default function CheckoutPage() {
     const { user, loading } = useAuth();
     const router = useRouter();
+    const [paymentMethod, setPaymentMethod] = useState('card');
 
     useEffect(() => {
         if (!loading && !user) {
@@ -71,6 +75,10 @@ export default function CheckoutPage() {
                                     <Label htmlFor="zip">ZIP Code</Label>
                                     <Input id="zip" placeholder="12345" />
                                 </div>
+                                <div className="space-y-2 md:col-span-2">
+                                    <Label htmlFor="instructions">Delivery Instructions</Label>
+                                    <Textarea id="instructions" placeholder="e.g. Leave at the front door" />
+                                </div>
                             </CardContent>
                         </Card>
 
@@ -80,26 +88,42 @@ export default function CheckoutPage() {
                                 <CardTitle className="flex items-center gap-2"><CreditCard className="text-primary"/> Payment Method</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
-                                <p className="text-muted-foreground">Select your payment method.</p>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                    <Button variant="outline" className="h-16 text-lg">Card</Button>
-                                    <Button variant="outline" className="h-16 text-lg">Wallet</Button>
-                                    <Button variant="outline" className="h-16 text-lg">Cash on Delivery</Button>
-                                </div>
-                                <div className="space-y-2 pt-4">
-                                    <Label htmlFor="card-number">Card Number</Label>
-                                    <Input id="card-number" placeholder="**** **** **** 1234" />
-                                </div>
-                                <div className="grid grid-cols-2 gap-4">
+                                <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <Label className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
+                                        <RadioGroupItem value="card" id="card" />
+                                        <CreditCard className="w-6 h-6"/>
+                                        <span>Card</span>
+                                    </Label>
+                                     <Label className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
+                                        <RadioGroupItem value="wallet" id="wallet" />
+                                        <Wallet className="w-6 h-6"/>
+                                        <span>Wallet</span>
+                                    </Label>
+                                     <Label className="flex items-center gap-4 border rounded-md p-4 cursor-pointer hover:bg-accent has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
+                                        <RadioGroupItem value="cod" id="cod" />
+                                        <Car className="w-6 h-6"/>
+                                        <span>Cash on Delivery</span>
+                                    </Label>
+                                </RadioGroup>
+
+                                {paymentMethod === 'card' && (
+                                <div className="space-y-4 pt-4 animate-in fade-in-50">
                                     <div className="space-y-2">
-                                        <Label htmlFor="expiry">Expiry</Label>
-                                        <Input id="expiry" placeholder="MM/YY" />
+                                        <Label htmlFor="card-number">Card Number</Label>
+                                        <Input id="card-number" placeholder="**** **** **** 1234" />
                                     </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="cvc">CVC</Label>
-                                        <Input id="cvc" placeholder="123" />
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-2">
+                                            <Label htmlFor="expiry">Expiry</Label>
+                                            <Input id="expiry" placeholder="MM/YY" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="cvc">CVC</Label>
+                                            <Input id="cvc" placeholder="123" />
+                                        </div>
                                     </div>
                                 </div>
+                                )}
                             </CardContent>
                         </Card>
                     </div>
@@ -123,17 +147,23 @@ export default function CheckoutPage() {
                                     </div>
                                 ))}
                                 <Separator />
-                                <div className="flex justify-between">
-                                    <p>Subtotal</p>
-                                    <p>${subtotal.toFixed(2)}</p>
-                                </div>
-                                <div className="flex justify-between">
-                                    <p>Delivery Fee</p>
-                                    <p>${deliveryFee.toFixed(2)}</p>
-                                </div>
-                                <div className="flex justify-between">
-                                    <p>Taxes</p>
-                                    <p>${taxes.toFixed(2)}</p>
+                                <div className="space-y-2 text-muted-foreground">
+                                    <div className="flex justify-between">
+                                        <p>Subtotal</p>
+                                        <p>${subtotal.toFixed(2)}</p>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <p>Delivery Fee</p>
+                                        <p>${deliveryFee.toFixed(2)}</p>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <p>Taxes</p>
+                                        <p>${taxes.toFixed(2)}</p>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <p>Est. Delivery Time</p>
+                                        <p>25-35 min</p>
+                                    </div>
                                 </div>
                                 <Separator />
                                 <div className="flex justify-between font-bold text-lg">
@@ -158,3 +188,5 @@ export default function CheckoutPage() {
         </div>
     );
 }
+
+    
