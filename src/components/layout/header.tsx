@@ -1,0 +1,95 @@
+'use client';
+
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ChefHat, ShoppingCart, User, Menu, X, Heart } from 'lucide-react';
+import { useState } from 'react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+
+export default function Header() {
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/favorites', label: 'Favorites' },
+    { href: '/checkout', label: 'Checkout' },
+  ];
+
+  return (
+    <header className="bg-card shadow-md sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex justify-between items-center h-20">
+          <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-primary font-headline">
+            <ChefHat className="h-8 w-8" />
+            <span>Foodie Go</span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-6">
+            {navLinks.map(link => (
+              <Link key={link.href} href={link.href} className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors">
+                  {link.label}
+              </Link>
+            ))}
+          </nav>
+          
+          <div className="hidden md:flex items-center gap-4">
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/favorites"><Heart /></Link>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/checkout"><ShoppingCart /></Link>
+            </Button>
+            <Button variant="ghost" size="icon">
+              <User />
+            </Button>
+          </div>
+          
+          {/* Mobile Nav */}
+          <div className="md:hidden">
+            <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <div className="flex flex-col h-full">
+                  <div className="flex justify-between items-center p-4 border-b">
+                    <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary font-headline" onClick={() => setMenuOpen(false)}>
+                      <ChefHat className="h-7 w-7" />
+                      <span>Foodie Go</span>
+                    </Link>
+                    <Button variant="ghost" size="icon" onClick={() => setMenuOpen(false)}>
+                      <X className="h-6 w-6" />
+                      <span className="sr-only">Close menu</span>
+                    </Button>
+                  </div>
+                  <nav className="flex flex-col gap-4 p-4 mt-4">
+                    {navLinks.map(link => (
+                        <Link key={link.href} href={link.href} className="text-xl font-medium text-foreground/80 hover:text-primary transition-colors py-2" onClick={() => setMenuOpen(false)}>
+                            {link.label}
+                        </Link>
+                    ))}
+                  </nav>
+                  <div className="mt-auto p-4 border-t flex items-center justify-around">
+                    <Button variant="ghost" size="icon" className="w-16 h-16" asChild>
+                        <Link href="/favorites" onClick={() => setMenuOpen(false)}><Heart className="w-8 h-8"/></Link>
+                    </Button>
+                    <Button variant="ghost" size="icon" className="w-16 h-16" asChild>
+                        <Link href="/checkout" onClick={() => setMenuOpen(false)}><ShoppingCart className="w-8 h-8"/></Link>
+                    </Button>
+                    <Button variant="ghost" size="icon" className="w-16 h-16">
+                      <User className="w-8 h-8"/>
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

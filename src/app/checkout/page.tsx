@@ -1,0 +1,138 @@
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { MapPin, CreditCard, Gift, Bike } from "lucide-react";
+import Image from "next/image";
+
+const orderItems = [
+    { id: 1, name: "Margherita Pizza", price: 12.99, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "pizza slice" },
+    { id: 2, name: "Garlic Bread", price: 5.99, quantity: 2, imageUrl: "https://placehold.co/100x100", dataAiHint: "garlic bread" },
+];
+
+export default function CheckoutPage() {
+    const subtotal = orderItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    const deliveryFee = 2.50;
+    const taxes = subtotal * 0.08;
+    const total = subtotal + deliveryFee + taxes;
+
+    return (
+        <div className="bg-primary/5">
+            <div className="container mx-auto px-4 py-12">
+                <div className="text-center mb-12">
+                    <h1 className="text-4xl font-bold font-headline">Checkout</h1>
+                    <p className="text-muted-foreground mt-2">Almost there! Just a few more steps to get your delicious food.</p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="lg:col-span-2 space-y-8">
+                        {/* Delivery Address */}
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-2"><MapPin className="text-primary"/> Delivery Address</CardTitle>
+                            </CardHeader>
+                            <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="name">Full Name</Label>
+                                    <Input id="name" placeholder="John Doe" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="address">Street Address</Label>
+                                    <Input id="address" placeholder="123 Foodie Lane" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="city">City</Label>
+                                    <Input id="city" placeholder="Flavor Town" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="zip">ZIP Code</Label>
+                                    <Input id="zip" placeholder="12345" />
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        {/* Payment Method */}
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-2"><CreditCard className="text-primary"/> Payment Method</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <p className="text-muted-foreground">Select your payment method.</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <Button variant="outline" className="h-16 text-lg">Card</Button>
+                                    <Button variant="outline" className="h-16 text-lg">Wallet</Button>
+                                    <Button variant="outline" className="h-16 text-lg">Cash on Delivery</Button>
+                                </div>
+                                <div className="space-y-2 pt-4">
+                                    <Label htmlFor="card-number">Card Number</Label>
+                                    <Input id="card-number" placeholder="**** **** **** 1234" />
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="expiry">Expiry</Label>
+                                        <Input id="expiry" placeholder="MM/YY" />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="cvc">CVC</Label>
+                                        <Input id="cvc" placeholder="123" />
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+                    
+                    {/* Order Summary */}
+                    <div className="lg:col-span-1">
+                        <Card className="sticky top-28">
+                            <CardHeader>
+                                <CardTitle>Order Summary</CardTitle>
+                                <CardDescription>Review your order before placing it.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                {orderItems.map(item => (
+                                    <div key={item.id} className="flex items-center gap-4">
+                                        <Image src={item.imageUrl} alt={item.name} width={64} height={64} className="rounded-md" data-ai-hint={item.dataAiHint}/>
+                                        <div className="flex-grow">
+                                            <p className="font-semibold">{item.name}</p>
+                                            <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
+                                        </div>
+                                        <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                                    </div>
+                                ))}
+                                <Separator />
+                                <div className="flex justify-between">
+                                    <p>Subtotal</p>
+                                    <p>${subtotal.toFixed(2)}</p>
+                                </div>
+                                <div className="flex justify-between">
+                                    <p>Delivery Fee</p>
+                                    <p>${deliveryFee.toFixed(2)}</p>
+                                </div>
+                                <div className="flex justify-between">
+                                    <p>Taxes</p>
+                                    <p>${taxes.toFixed(2)}</p>
+                                </div>
+                                <Separator />
+                                <div className="flex justify-between font-bold text-lg">
+                                    <p>Total</p>
+                                    <p>${total.toFixed(2)}</p>
+                                </div>
+                                <div className="flex items-center space-x-2 pt-4">
+                                    <Input type="text" placeholder="Promo Code" />
+                                    <Button variant="outline">Apply</Button>
+                                </div>
+                                <p className="text-xs text-muted-foreground flex items-center gap-1"><Gift className="w-3 h-3"/> Got a gift card? Use it at the payment step.</p>
+                            </CardContent>
+                            <CardFooter>
+                                <Button size="lg" className="w-full text-lg h-12">
+                                    <Bike className="mr-2"/> Place Order
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
