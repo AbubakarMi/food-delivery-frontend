@@ -23,47 +23,17 @@ import {
   BookOpen,
   Settings,
   BarChart3,
-  ChevronLeft,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useSidebar } from '@/hooks/use-sidebar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
 
-
-export default function VendorLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading) {
-        if (!user) {
-          router.push('/login?redirect=/vendor/dashboard');
-        } else if (user.role !== 'vendor') {
-          router.push('/');
-        }
-    }
-  }, [user, loading, router]);
-
-  if (loading || !user || user.role !== 'vendor') {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <Loader2 className="h-16 w-16 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  function VendorSidebar() {
+function VendorSidebar() {
     const pathname = usePathname();
-    const { toggleSidebar } = useSidebar();
     const { user, logout } = useAuth();
     const router = useRouter();
     const { toast } = useToast();
@@ -157,6 +127,32 @@ export default function VendorLayout({
           onConfirm={handleLogout}
         />
       </>
+    );
+}
+
+export default function VendorLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading) {
+        if (!user) {
+          router.push('/login?redirect=/vendor/dashboard');
+        } else if (user.role !== 'vendor') {
+          router.push('/');
+        }
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user || user.role !== 'vendor') {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <Loader2 className="h-16 w-16 animate-spin text-primary" />
+      </div>
     );
   }
 

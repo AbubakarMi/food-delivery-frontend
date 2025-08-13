@@ -1,7 +1,9 @@
 
+'use client';
+
 import { useContext, createContext } from 'react';
 
-type SidebarContext = {
+type SidebarContextValue = {
   state: "expanded" | "collapsed"
   open: boolean
   setOpen: (open: boolean) => void
@@ -11,7 +13,7 @@ type SidebarContext = {
   toggleSidebar: () => void
 }
 
-export const SidebarContext = createContext<SidebarContext | null>(null);
+export const SidebarContext = createContext<SidebarContextValue | null>(null);
 
 export function useSidebar() {
   const context = useContext(SidebarContext);
