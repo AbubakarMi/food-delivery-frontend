@@ -1,0 +1,110 @@
+
+'use client';
+
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarTrigger,
+  SidebarInset,
+} from '@/components/ui/sidebar';
+import {
+  LayoutDashboard,
+  ClipboardList,
+  BookOpen,
+  Settings,
+  BarChart3,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useSidebar } from '@/hooks/use-sidebar';
+
+function VendorSidebar() {
+  const pathname = usePathname();
+  const { state, toggleSidebar } = useSidebar();
+
+  const menuItems = [
+    { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/vendor/orders', label: 'Orders', icon: ClipboardList },
+    { href: '/vendor/menu', label: 'Menu', icon: BookOpen },
+    { href: '/vendor/reports', label: 'Reports', icon: BarChart3 },
+    { href: '/vendor/settings', label: 'Settings', icon: Settings },
+  ];
+
+  return (
+    <Sidebar>
+      <SidebarHeader className="group-data-[collapsible=icon]:justify-center">
+        <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
+          Vendor Portal
+        </Link>
+        <div className="group-data-[collapsible=icon]:hidden">
+          <SidebarTrigger />
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter className="group-data-[collapsible=icon]:items-center">
+         <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center">
+            <Avatar className="h-8 w-8">
+                <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar"/>
+                <AvatarFallback>V</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+                <span className="font-semibold text-sm">Pizza Palace</span>
+                <span className="text-xs text-muted-foreground">Vendor</span>
+            </div>
+        </div>
+        <Button 
+            variant="ghost" 
+            size="icon" 
+            className="group-data-[collapsible=icon]:hidden"
+            onClick={() => toggleSidebar()}>
+            <ChevronLeft />
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+
+export default function VendorLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <SidebarProvider>
+      <div className="flex min-h-screen bg-background">
+        <VendorSidebar />
+        <SidebarInset>
+          <div className="p-4 sm:p-6 lg:p-8 flex-1">{children}</div>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
+  );
+}
