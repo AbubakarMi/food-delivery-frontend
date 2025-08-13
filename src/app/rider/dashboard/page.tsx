@@ -7,10 +7,11 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Map, DollarSign, History, Power, List, CheckCircle, Navigation } from 'lucide-react';
+import { Map, DollarSign, History, Power, List, CheckCircle, Navigation, User as UserIcon } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const availableDeliveries = [
   { id: 'DEL001', restaurant: 'Pizza Palace', destination: '123 Main St', distance: '2.5 km' },
@@ -47,8 +48,16 @@ export default function RiderDashboardPage() {
             </div>
           </div>
           <div className="flex items-center gap-4 mt-4 sm:mt-0">
-            <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
-            <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
+             <div className="flex items-center gap-2">
+                <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
+                <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
+             </div>
+             <Button variant="outline" size="icon" asChild>
+                <Link href="/account">
+                    <UserIcon className="h-5 w-5"/>
+                    <span className="sr-only">Account</span>
+                </Link>
+             </Button>
              <Button variant="outline" size="icon" onClick={handleLogout}>
                 <Power className="h-5 w-5"/>
                 <span className="sr-only">Logout</span>

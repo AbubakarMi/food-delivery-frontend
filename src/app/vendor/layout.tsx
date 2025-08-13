@@ -4,7 +4,7 @@
 import { useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, LogOut, User as UserIcon } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -30,11 +30,29 @@ import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useSidebar } from '@/hooks/use-sidebar';
+import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
 
 function VendorSidebar() {
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      logout();
+      toast({ title: "Logged Out", description: "You have been successfully logged out." });
+      router.push('/');
+    } catch (error: any) {
+      toast({
+        title: "Logout Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
 
   const menuItems = [
     { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -72,7 +90,25 @@ function VendorSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="group-data-[collapsible=icon]:items-center">
+      <SidebarFooter>
+        <Separator className="my-2" />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
+              <Link href="/account">
+                <UserIcon/>
+                <span>Account</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton onClick={handleLogout} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <LogOut/>
+                <span>Log Out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+        <Separator className="my-2" />
          <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center">
             <Avatar className="h-8 w-8">
                 <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar"/>
@@ -83,13 +119,6 @@ function VendorSidebar() {
                 <span className="text-xs text-muted-foreground">Vendor</span>
             </div>
         </div>
-        <Button 
-            variant="ghost" 
-            size="icon" 
-            className="group-data-[collapsible=icon]:hidden"
-            onClick={() => toggleSidebar()}>
-            <ChevronLeft />
-        </Button>
       </SidebarFooter>
     </Sidebar>
   );
