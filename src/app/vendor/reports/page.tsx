@@ -2,7 +2,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { jsPDF } from 'jspdf';
+import type { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -24,28 +24,28 @@ const reportData = {
 export default function VendorReportsPage() {
     const pdfRef = useRef<HTMLDivElement>(null);
 
-    const handleDownloadPdf = () => {
+    const handleDownloadPdf = async () => {
         const input = pdfRef.current;
         if (input) {
-            html2canvas(input, { scale: 2 }).then((canvas) => {
-                const imgData = canvas.toDataURL('image/png');
-                const pdf = new jsPDF('p', 'px', 'a4');
-                const pdfWidth = pdf.internal.pageSize.getWidth();
-                const pdfHeight = pdf.internal.pageSize.getHeight();
-                const canvasWidth = canvas.width;
-                const canvasHeight = canvas.height;
-                const ratio = canvasWidth / canvasHeight;
-                const width = pdfWidth;
-                const height = width / ratio;
+            const { jsPDF } = await import('jspdf');
+            const canvas = await html2canvas(input, { scale: 2 });
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF('p', 'px', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            const canvasWidth = canvas.width;
+            const canvasHeight = canvas.height;
+            const ratio = canvasWidth / canvasHeight;
+            const width = pdfWidth;
+            const height = width / ratio;
 
-                let finalHeight = height;
-                if(height > pdfHeight) {
-                    finalHeight = pdfHeight;
-                }
+            let finalHeight = height;
+            if(height > pdfHeight) {
+                finalHeight = pdfHeight;
+            }
 
-                pdf.addImage(imgData, 'PNG', 0, 0, width, finalHeight);
-                pdf.save(`sales-report-${reportData.period.toLowerCase().replace(' ', '-')}.pdf`);
-            });
+            pdf.addImage(imgData, 'PNG', 0, 0, width, finalHeight);
+            pdf.save(`sales-report-${reportData.period.toLowerCase().replace(' ', '-')}.pdf`);
         }
     };
 
