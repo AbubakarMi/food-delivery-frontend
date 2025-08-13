@@ -1,70 +1,71 @@
+
 import type { Restaurant } from './types';
 
 const restaurants: Restaurant[] = [
   {
     id: '1',
-    name: 'Pizza Palace',
+    name: 'Gidan Abinci Mai Dadi',
     rating: 4.5,
     deliveryTime: '25-35 min',
     cuisine: ['Pizza', 'Italian'],
     imageUrl: 'https://placehold.co/600x400',
     dataAiHint: 'pizza restaurant',
     menu: [
-      { id: 'm1', name: 'Margherita Pizza', price: 12.99, description: 'Classic cheese and tomato pizza.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'margherita pizza' },
-      { id: 'm2', name: 'Pepperoni Pizza', price: 14.99, description: 'Pizza with spicy pepperoni.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'pepperoni pizza' },
-      { id: 'm3', name: 'Garlic Bread', price: 5.99, description: 'Warm garlic bread with cheese.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'garlic bread' },
+      { id: 'm1', name: 'Pizza Margherita', price: 6500, description: 'Pizza mai cuku da tumatir.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'margherita pizza' },
+      { id: 'm2', name: 'Pizza mai nama', price: 7500, description: 'Pizza mai yaji da nama.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'pepperoni pizza' },
+      { id: 'm3', name: 'Gurasa da Tafarnuwa', price: 3000, description: 'Gurasa mai dumi da cuku.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'garlic bread' },
     ],
     reviews: [
-      { id: 'r1', author: 'Jane Doe', rating: 5, text: 'Best pizza in town!', date: '2023-10-26' },
-      { id: 'r2', author: 'John Smith', rating: 4, text: 'Great value and fast delivery.', date: '2023-10-25' },
+      { id: 'r1', author: 'Fatima Garba', rating: 5, text: 'Pizza mafi dadi a gari!', date: '2023-10-26' },
+      { id: 'r2', author: 'Adamu Bello', rating: 4, text: 'Farashi mai sauki da saurin kawowa.', date: '2023-10-25' },
     ],
   },
   {
     id: '2',
-    name: 'The Vegan Spot',
+    name: 'Dandalin Kayan Ganye',
     rating: 4.8,
     deliveryTime: '30-40 min',
-    cuisine: ['Vegan', 'Healthy'],
+    cuisine: ['Kayan Ganye', 'Lafiyayye'],
     imageUrl: 'https://placehold.co/600x400',
     dataAiHint: 'vegan food',
     menu: [
-      { id: 'm4', name: 'Vegan Burger', price: 15.99, description: 'Plant-based burger with all the fixings.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'vegan burger' },
-      { id: 'm5', name: 'Quinoa Salad', price: 11.99, description: 'Healthy and refreshing quinoa salad.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'quinoa salad' },
+      { id: 'm4', name: 'Burger na Ganye', price: 8500, description: 'Burger na shuke-shuke da kayan hadi.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'vegan burger' },
+      { id: 'm5', name: 'Salad na Quinoa', price: 6000, description: 'Salad mai lafiya da sanyaya jiki.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'quinoa salad' },
     ],
     reviews: [
-      { id: 'r3', author: 'Alice Johnson', rating: 5, text: 'Amazing vegan options!', date: '2023-10-24' },
+      { id: 'r3', author: 'Aisha Lawal', rating: 5, text: 'Zabi mai ban mamaki na kayan ganye!', date: '2023-10-24' },
     ],
   },
   {
     id: '3',
-    name: 'Shawarma King',
+    name: 'Sarki Shawarma',
     rating: 4.2,
     deliveryTime: '20-30 min',
-    cuisine: ['Middle Eastern', 'Shawarma'],
+    cuisine: ['Gabas ta Tsakiya', 'Shawarma'],
     imageUrl: 'https://placehold.co/600x400',
     dataAiHint: 'shawarma wrap',
     menu: [
-        { id: 'm6', name: 'Chicken Shawarma', price: 10.99, description: 'Classic chicken shawarma wrap.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'chicken shawarma' },
-        { id: 'm7', name: 'Beef Shawarma', price: 11.99, description: 'Hearty beef shawarma wrap.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'beef shawarma' },
+        { id: 'm6', name: 'Shawarma Kaza', price: 5500, description: 'Shawarma na kaza na gargajiya.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'chicken shawarma' },
+        { id: 'm7', name: 'Shawarma Nama', price: 6000, description: 'Shawarma na nama mai gamsarwa.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'beef shawarma' },
     ],
     reviews: [
-        { id: 'r4', author: 'Bob Brown', rating: 4, text: 'Quick and tasty.', date: '2023-10-23' },
+        { id: 'r4', author: 'Musa Ibrahim', rating: 4, text: 'Mai sauri da dadi.', date: '2023-10-23' },
     ],
   },
   {
     id: '4',
-    name: 'Sushi Central',
+    name: 'Gidan Sushi',
     rating: 4.9,
     deliveryTime: '40-50 min',
-    cuisine: ['Japanese', 'Sushi'],
+    cuisine: ['Jafananci', 'Sushi'],
     imageUrl: 'https://placehold.co/600x400',
     dataAiHint: 'sushi platter',
     menu: [
-        { id: 'm8', name: 'California Roll', price: 8.99, description: 'Crab, avocado, and cucumber.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'sushi roll' },
-        { id: 'm9', name: 'Tuna Nigiri', price: 12.99, description: 'Fresh tuna on rice.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'tuna nigiri' },
+        { id: 'm8', name: 'Kalifoniya Roll', price: 4500, description: 'Kaguwa, avocado, da kokwamba.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'sushi roll' },
+        { id: 'm9', name: 'Tuna Nigiri', price: 6500, description: 'Sabon tuna akan shinkafa.', imageUrl: 'https://placehold.co/300x200', dataAiHint: 'tuna nigiri' },
     ],
     reviews: [
-        { id: 'r5', author: 'Charlie Davis', rating: 5, text: 'The freshest sushi!', date: '2023-10-22' },
+        { id: 'r5', author: 'Bello Sani', rating: 5, text: 'Sushi mafi sabo!', date: '2023-10-22' },
     ],
   }
 ];

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -37,7 +38,7 @@ export default function MealCard({ meal }: MealCardProps) {
         <CardTitle as="h3" className="text-lg font-semibold font-headline">{meal.name}</CardTitle>
         <p className="text-sm text-muted-foreground mt-1">{meal.description}</p>
         <p className="text-primary font-bold text-lg mt-2">
-            ${meal.price.toFixed(2)}
+            ₦{meal.price.toFixed(2)}
         </p>
       </CardContent>
       <CardFooter className="p-4 pt-0">

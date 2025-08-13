@@ -15,8 +15,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 
 const orderItems = [
-    { id: 1, name: "Margherita Pizza", price: 12.99, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "pizza slice" },
-    { id: 2, name: "Garlic Bread", price: 5.99, quantity: 2, imageUrl: "https://placehold.co/100x100", dataAiHint: "garlic bread" },
+    { id: 1, name: "Pizza Margherita", price: 6500, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "pizza slice" },
+    { id: 2, name: "Gurasa da Tafarnuwa", price: 3000, quantity: 2, imageUrl: "https://placehold.co/100x100", dataAiHint: "garlic bread" },
 ];
 
 export default function CheckoutPage() {
@@ -31,8 +31,8 @@ export default function CheckoutPage() {
     }, [user, loading, router]);
 
     const subtotal = orderItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-    const deliveryFee = 2.50;
-    const taxes = subtotal * 0.08;
+    const deliveryFee = 1500;
+    const taxes = subtotal * 0.075; // 7.5% VAT in Nigeria
     const total = subtotal + deliveryFee + taxes;
 
     if (loading || !user) {
@@ -61,23 +61,23 @@ export default function CheckoutPage() {
                             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <Label htmlFor="name">Full Name</Label>
-                                    <Input id="name" placeholder="John Doe" />
+                                    <Input id="name" placeholder="Adamu Bello" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="address">Street Address</Label>
-                                    <Input id="address" placeholder="123 Foodie Lane" />
+                                    <Input id="address" placeholder="No 15, Gidan Biki" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="city">City</Label>
-                                    <Input id="city" placeholder="Flavor Town" />
+                                    <Input id="city" placeholder="Kano" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="zip">ZIP Code</Label>
-                                    <Input id="zip" placeholder="12345" />
+                                    <Input id="zip" placeholder="700212" />
                                 </div>
                                 <div className="space-y-2 md:col-span-2">
                                     <Label htmlFor="instructions">Delivery Instructions</Label>
-                                    <Textarea id="instructions" placeholder="e.g. Leave at the front door" />
+                                    <Textarea id="instructions" placeholder="e.g. A bar gidan, a kofar falo" />
                                 </div>
                             </CardContent>
                         </Card>
@@ -143,22 +143,22 @@ export default function CheckoutPage() {
                                             <p className="font-semibold">{item.name}</p>
                                             <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
                                         </div>
-                                        <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                                        <p className="font-semibold">₦{(item.price * item.quantity).toFixed(2)}</p>
                                     </div>
                                 ))}
                                 <Separator />
                                 <div className="space-y-2 text-muted-foreground">
                                     <div className="flex justify-between">
                                         <p>Subtotal</p>
-                                        <p>${subtotal.toFixed(2)}</p>
+                                        <p>₦{subtotal.toFixed(2)}</p>
                                     </div>
                                     <div className="flex justify-between">
                                         <p>Delivery Fee</p>
-                                        <p>${deliveryFee.toFixed(2)}</p>
+                                        <p>₦{deliveryFee.toFixed(2)}</p>
                                     </div>
                                     <div className="flex justify-between">
-                                        <p>Taxes</p>
-                                        <p>${taxes.toFixed(2)}</p>
+                                        <p>Taxes (VAT)</p>
+                                        <p>₦{taxes.toFixed(2)}</p>
                                     </div>
                                     <div className="flex justify-between">
                                         <p>Est. Delivery Time</p>
@@ -168,7 +168,7 @@ export default function CheckoutPage() {
                                 <Separator />
                                 <div className="flex justify-between font-bold text-lg">
                                     <p>Total</p>
-                                    <p>${total.toFixed(2)}</p>
+                                    <p>₦{total.toFixed(2)}</p>
                                 </div>
                                 <div className="flex items-center space-x-2 pt-4">
                                     <Input type="text" placeholder="Promo Code" />

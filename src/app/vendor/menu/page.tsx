@@ -91,7 +91,7 @@ export default function MenuManagementPage() {
                   </TableCell>
                   <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell className="text-muted-foreground max-w-xs truncate">{item.description}</TableCell>
-                  <TableCell className="text-right font-mono">${item.price.toFixed(2)}</TableCell>
+                  <TableCell className="text-right font-mono">₦{item.price.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>

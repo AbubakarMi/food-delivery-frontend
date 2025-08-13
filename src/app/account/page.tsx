@@ -3,25 +3,24 @@
 
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { User, MapPin, CreditCard, History, LogOut, Edit, Trash2, PlusCircle, RefreshCw } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import LogoutDialog from '@/components/logout-dialog';
 
 const addresses = [
-    { id: 1, type: 'Home', line1: '123 Foodie Lane', city: 'Flavor Town', zip: '12345' },
-    { id: 2, type: 'Work', line1: '456 Business Blvd', city: 'Flavor Town', zip: '12345' },
+    { id: 1, type: 'Home', line1: 'No 15, Gidan Biki', city: 'Kano', zip: '700212' },
+    { id: 2, type: 'Work', line1: 'Shop 45, Kasuwar Rimi', city: 'Kano', zip: '700222' },
 ];
 
 const orderHistory = [
-    { id: 'ORD123', date: '2023-10-28', total: 25.99, status: 'Delivered', restaurant: 'Pizza Palace' },
-    { id: 'ORD124', date: '2023-10-25', total: 18.50, status: 'Delivered', restaurant: 'The Vegan Spot' },
+    { id: 'ORD123', date: '2023-10-28', total: 12500, status: 'Delivered', restaurant: 'Gidan Abinci Mai Dadi' },
+    { id: 'ORD124', date: '2023-10-25', total: 8500, status: 'Delivered', restaurant: 'Dandalin Kayan Ganye' },
 ];
 
 const paymentMethods = [
@@ -30,9 +29,11 @@ const paymentMethods = [
 ];
 
 export default function AccountPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
 
   useEffect(() => {
     if (!loading && !user) {
@@ -40,9 +41,9 @@ export default function AccountPage() {
     }
   }, [user, loading, router]);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     try {
-      await signOut(auth);
+      logout();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
       router.push('/');
     } catch (error: any) {
@@ -71,6 +72,7 @@ export default function AccountPage() {
   }
 
   return (
+    <>
     <div className="bg-primary/5 min-h-screen">
         <div className="container mx-auto px-4 py-12">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
@@ -82,7 +84,7 @@ export default function AccountPage() {
                                 <AvatarImage src="https://placehold.co/128x128" data-ai-hint="user avatar" />
                                 <AvatarFallback><User className="w-12 h-12" /></AvatarFallback>
                             </Avatar>
-                            <CardTitle>John Doe</CardTitle>
+                            <CardTitle>{user.displayName || 'User'}</CardTitle>
                             <CardDescription>{user.email}</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -91,7 +93,7 @@ export default function AccountPage() {
                             </Button>
                         </CardContent>
                         <CardFooter>
-                             <Button onClick={handleLogout} variant="destructive" className="w-full">
+                             <Button onClick={() => setShowLogoutDialog(true)} variant="destructive" className="w-full">
                                 <LogOut className="mr-2"/> Log Out
                             </Button>
                         </CardFooter>
@@ -138,7 +140,7 @@ export default function AccountPage() {
                                             <p className="text-sm text-muted-foreground">{order.restaurant} - {order.date}</p>
                                         </div>
                                         <div className="text-right">
-                                             <p className="font-bold text-lg">${order.total.toFixed(2)}</p>
+                                             <p className="font-bold text-lg">₦{order.total.toFixed(2)}</p>
                                              <p className="text-sm text-green-600 font-semibold">{order.status}</p>
                                         </div>
                                     </div>
@@ -176,5 +178,11 @@ export default function AccountPage() {
             </div>
         </div>
     </div>
+     <LogoutDialog 
+        open={showLogoutDialog} 
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }

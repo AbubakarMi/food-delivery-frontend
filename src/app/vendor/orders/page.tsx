@@ -16,31 +16,31 @@ import { MoreHorizontal, CheckCircle, XCircle, CookingPot } from 'lucide-react';
 const orders = [
   {
     id: 'ORD001',
-    customer: 'John Doe',
-    items: 'Margherita Pizza x 2, Coke x 2',
+    customer: 'Adamu Bello',
+    items: 'Pizza Margherita x 2, Coke x 2',
     status: 'Pending',
-    total: 30.0,
+    total: 15000,
   },
   {
     id: 'ORD002',
-    customer: 'Jane Smith',
+    customer: 'Fatima Garba',
     items: 'Vegan Burger x 1',
     status: 'Preparing',
-    total: 15.99,
+    total: 8500,
   },
   {
     id: 'ORD003',
-    customer: 'Bob Johnson',
+    customer: 'Musa Ibrahim',
     items: 'Chicken Shawarma x 1, Fries x 1',
     status: 'Delivered',
-    total: 14.98,
+    total: 7500,
   },
   {
     id: 'ORD004',
-    customer: 'Alice Williams',
+    customer: 'Aisha Lawal',
     items: 'Sushi Platter x 1',
     status: 'Rejected',
-    total: 25.5,
+    total: 22000,
   },
 ];
 
@@ -91,7 +91,7 @@ export default function OrdersPage() {
                   <TableCell>{order.customer}</TableCell>
                   <TableCell className="max-w-sm truncate">{order.items}</TableCell>
                   <TableCell>{getStatusBadge(order.status)}</TableCell>
-                  <TableCell className="text-right font-mono">${order.total.toFixed(2)}</TableCell>
+                  <TableCell className="text-right font-mono">₦{order.total.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

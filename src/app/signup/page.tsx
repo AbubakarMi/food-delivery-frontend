@@ -2,14 +2,13 @@
 'use client';
 
 import { useState } from 'react';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 
@@ -19,18 +18,20 @@ export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const { signup } = useAuth();
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      // Use the simplified signup function from the auth hook
+      signup(email, password);
       toast({ title: "Signup Successful", description: "Your account has been created." });
-      router.push('/');
+      router.push('/'); // Redirect to home page after signup
     } catch (error: any) {
       toast({
         title: "Signup Failed",
-        description: error.message,
+        description: "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {
@@ -43,7 +44,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">Create an Account</CardTitle>
-          <CardDescription>Enter your email and password to sign up.</CardDescription>
+          <CardDescription>New accounts are created with the 'customer' role.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="space-y-4">
@@ -80,6 +81,9 @@ export default function SignupPage() {
             </Link>
           </div>
         </CardContent>
+        <CardFooter className="text-center text-xs text-muted-foreground justify-center">
+            <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+        </CardFooter>
       </Card>
     </div>
   );

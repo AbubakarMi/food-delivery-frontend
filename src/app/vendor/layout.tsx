@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, LogOut, User as UserIcon, PanelLeft } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -23,18 +23,34 @@ import {
   BookOpen,
   Settings,
   BarChart3,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useSidebar } from '@/hooks/use-sidebar';
+import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
+import LogoutDialog from '@/components/logout-dialog';
 
 function VendorSidebar() {
   const pathname = usePathname();
-  const { state, toggleSidebar } = useSidebar();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
+  const handleLogout = () => {
+    try {
+      logout();
+      toast({ title: "Logged Out", description: "You have been successfully logged out." });
+      router.push('/');
+    } catch (error: any) {
+      toast({
+        title: "Logout Failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
 
   const menuItems = [
     { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -45,53 +61,71 @@ function VendorSidebar() {
   ];
 
   return (
-    <Sidebar>
-      <SidebarHeader className="group-data-[collapsible=icon]:justify-center">
-        <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
-          Vendor Portal
-        </Link>
-        <div className="group-data-[collapsible=icon]:hidden">
-          <SidebarTrigger />
-        </div>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarMenu>
-          {menuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith(item.href)}
-                tooltip={item.label}
-              >
-                <Link href={item.href}>
-                  <item.icon />
-                  <span>{item.label}</span>
+    <>
+      <Sidebar collapsible="icon">
+        <SidebarHeader className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
+          <Link href="/vendor/dashboard" className="font-bold text-2xl text-primary font-headline group-data-[collapsible=icon]:hidden">
+            Vendor Portal
+          </Link>
+          <div className="group-data-[collapsible=icon]:hidden">
+            <SidebarTrigger />
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            {menuItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith(item.href)}
+                  tooltip={item.label}
+                >
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+          <Separator className="my-2" />
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
+                <Link href="/account">
+                  <UserIcon />
+                  <span>Account</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-      </SidebarContent>
-      <SidebarFooter className="group-data-[collapsible=icon]:items-center">
-         <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center">
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={() => setShowLogoutDialog(true)} tooltip="Log Out" className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <LogOut />
+                <span>Log Out</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <Separator className="my-2" />
+          <div className="flex items-center gap-2 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:justify-center p-2">
             <Avatar className="h-8 w-8">
-                <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar"/>
-                <AvatarFallback>V</AvatarFallback>
+              <AvatarImage src="https://placehold.co/40x40" data-ai-hint="vendor avatar" />
+              <AvatarFallback>V</AvatarFallback>
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                <span className="font-semibold text-sm">Pizza Palace</span>
-                <span className="text-xs text-muted-foreground">Vendor</span>
+              <span className="font-semibold text-sm">{user?.displayName || 'Vendor'}</span>
+              <span className="text-xs text-muted-foreground">Vendor</span>
             </div>
-        </div>
-        <Button 
-            variant="ghost" 
-            size="icon" 
-            className="group-data-[collapsible=icon]:hidden"
-            onClick={() => toggleSidebar()}>
-            <ChevronLeft />
-        </Button>
-      </SidebarFooter>
-    </Sidebar>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+      <LogoutDialog
+        open={showLogoutDialog}
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }
 
@@ -105,13 +139,16 @@ export default function VendorLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login?redirect=/vendor/dashboard');
+    if (!loading) {
+      if (!user) {
+        router.push('/login?redirect=/vendor/dashboard');
+      } else if (user.role !== 'vendor') {
+        router.push('/');
+      }
     }
-    // Add role check here in the future
   }, [user, loading, router]);
 
-  if (loading || !user) {
+  if (loading || !user || user.role !== 'vendor') {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -124,7 +161,20 @@ export default function VendorLayout({
       <div className="flex min-h-screen bg-background">
         <VendorSidebar />
         <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1">{children}</div>
+          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
+            <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
+                <Link href="/vendor/dashboard" className="font-bold text-xl text-primary font-headline">
+                    Vendor
+                </Link>
+                <SidebarTrigger>
+                    <PanelLeft/>
+                </SidebarTrigger>
+            </header>
+            <main className="flex-grow">{children}</main>
+            <footer className="text-center text-xs text-muted-foreground pt-8">
+              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+            </footer>
+          </div>
         </SidebarInset>
       </div>
     </SidebarProvider>

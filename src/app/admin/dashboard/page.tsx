@@ -8,16 +8,16 @@ import { Users, ShoppingBag, DollarSign, ArrowUp } from 'lucide-react';
 const summaryData = [
   { title: "New Users", value: "150", change: "+15%", icon: Users, color: "text-green-500" },
   { title: "Active Orders", value: "89", change: "-2%", icon: ShoppingBag, color: "text-red-500" },
-  { title: "Total Revenue", value: "$25,480", change: "+20%", icon: DollarSign, color: "text-green-500" },
+  { title: "Total Revenue", value: "₦12,480,000", change: "+20%", icon: DollarSign, color: "text-green-500" },
 ];
 
 const revenueData = [
-  { name: 'Jan', revenue: 4000 },
-  { name: 'Feb', revenue: 3000 },
-  { name: 'Mar', revenue: 5000 },
-  { name: 'Apr', revenue: 4500 },
-  { name: 'May', revenue: 6000 },
-  { name: 'Jun', revenue: 8000 },
+  { name: 'Jan', revenue: 4000000 },
+  { name: 'Feb', revenue: 3000000 },
+  { name: 'Mar', revenue: 5000000 },
+  { name: 'Apr', revenue: 4500000 },
+  { name: 'May', revenue: 6000000 },
+  { name: 'Jun', revenue: 8000000 },
 ];
 
 const userGrowthData = [
@@ -66,7 +66,7 @@ export default function AdminDashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" />
                 <YAxis />
-                <Tooltip />
+                <Tooltip formatter={(value: number) => `₦${value.toLocaleString()}`} />
                 <Legend />
                 <Bar dataKey="revenue" fill="hsl(var(--primary))" />
               </BarChart>

@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { ChefHat, Twitter, Facebook, Instagram } from 'lucide-react';
 
@@ -40,6 +41,7 @@ export default function Footer() {
         </div>
         <div className="border-t mt-8 pt-6 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Foodie Go. All rights reserved.</p>
+          <p className="text-xs mt-2">Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
         </div>
       </div>
     </footer>

@@ -6,7 +6,48 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import { AuthProvider } from '@/hooks/use-auth';
+import { AuthProvider, useAuth } from '@/hooks/use-auth';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import WelcomeDialog from '@/components/welcome-dialog';
+
+function AppInitializer({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { user } = useAuth();
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  const isAdmin = pathname.startsWith('/admin');
+  const isVendor = pathname.startsWith('/vendor');
+  const isRider = pathname.startsWith('/rider');
+  const hideHeaderFooter = isAdmin || isVendor || isRider;
+
+  useEffect(() => {
+    const theme = localStorage.getItem('theme') || 'light';
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    const justLoggedIn = sessionStorage.getItem('justLoggedIn');
+    if (justLoggedIn && user) {
+        setShowWelcome(true);
+        sessionStorage.removeItem('justLoggedIn');
+    }
+  }, [user]);
+
+
+  return (
+    <>
+      <div className="flex flex-col min-h-screen">
+        {!hideHeaderFooter && <Header />}
+        <main className="flex-grow">{children}</main>
+        {!hideHeaderFooter && <Footer />}
+      </div>
+      <Toaster />
+      <WelcomeDialog user={user} open={showWelcome} onOpenChange={setShowWelcome} />
+    </>
+  );
+}
+
 
 export default function RootLayout({
   children,
@@ -14,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <title>Foodie Go</title>
         <meta name="description" content="The best food delivery app." />
@@ -24,12 +65,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthProvider>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
+           <AppInitializer>{children}</AppInitializer>
         </AuthProvider>
       </body>
     </html>

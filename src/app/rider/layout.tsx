@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-import { AuthProvider } from '@/hooks/use-auth';
 
 export default function RiderLayout({
   children,
@@ -16,13 +15,16 @@ export default function RiderLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login?redirect=/rider/dashboard');
+    if (!loading) {
+      if (!user) {
+        router.push('/login?redirect=/rider/dashboard');
+      } else if (user.role !== 'rider') {
+        router.push('/');
+      }
     }
-    // Add role check here in the future
   }, [user, loading, router]);
 
-  if (loading || !user) {
+  if (loading || !user || user.role !== 'rider') {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />
@@ -31,10 +33,11 @@ export default function RiderLayout({
   }
 
   return (
-    <AuthProvider>
-      <div className="bg-background min-h-screen">
-        {children}
+      <div className="bg-background min-h-screen flex flex-col">
+        <main className="flex-grow">{children}</main>
+        <footer className="text-center text-xs text-muted-foreground py-4">
+          <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+        </footer>
       </div>
-    </AuthProvider>
   );
 }

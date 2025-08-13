@@ -20,8 +20,8 @@ import { getPopularRestaurants, getFeaturedMeals } from '@/lib/data';
 const categories = [
   { name: 'Pizza', icon: Pizza },
   { name: 'Shawarma', icon: UtensilsCrossed },
-  { name: 'Drinks', icon: GlassWater },
-  { name: 'Vegan', icon: Vegan },
+  { name: 'Abin Sha', icon: GlassWater },
+  { name: 'Kayan Ganye', icon: Vegan },
 ];
 
 export default function Home() {
@@ -38,19 +38,19 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative text-center py-20 px-4 bg-primary/10">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground bg-primary p-4 rounded-lg inline-block shadow-lg">Welcome to Foodie Go</h1>
+          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground bg-primary p-4 rounded-lg inline-block shadow-lg">Barka da zuwa Foodie Go</h1>
           <p className="mt-4 text-lg md:text-xl text-foreground/80">
-            Discover the best food from local restaurants, delivered right to your door.
+            Gano mafi kyawun abinci daga gidajen abinci na gida, a kawo muku har kofa.
           </p>
           <div className="mt-8 max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search for meals, restaurants, or cuisines..."
+              placeholder="Nemo abinci, gidajen abinci..."
               className="w-full pl-12 h-14 text-lg rounded-full shadow-md focus-visible:ring-accent"
             />
             <Button className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full h-11" variant="default">
-              Search
+              Bincika
             </Button>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function Home() {
       {/* Categories */}
       <section className="py-12">
         <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-8 font-headline">Categories</h2>
+          <h2 className="text-3xl font-bold mb-8 font-headline">Rabe-rabe</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {categories.map((category) => (
               <Link href="#" key={category.name}>
@@ -113,7 +113,7 @@ export default function Home() {
       {/* Popular Restaurants */}
       <section className="py-12 bg-primary/5">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-8 text-center font-headline">Popular Restaurants</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center font-headline">Shahararrun Gidajen Abinci</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {popularRestaurants.map((restaurant) => (
               <RestaurantCard key={restaurant.id} restaurant={restaurant} />
@@ -125,7 +125,7 @@ export default function Home() {
       {/* Featured Meals */}
       <section className="py-12">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-8 text-center font-headline">Featured Meals</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center font-headline">Fitattun Abinci</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
              {featuredMeals.map((meal) => (
               <MealCard key={meal.id} meal={meal} />
