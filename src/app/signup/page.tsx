@@ -2,8 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -19,18 +18,20 @@ export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const { signup } = useAuth();
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      // Use the simplified signup function from the auth hook
+      signup(email, password);
       toast({ title: "Signup Successful", description: "Your account has been created." });
       router.push('/');
     } catch (error: any) {
       toast({
         title: "Signup Failed",
-        description: error.message,
+        description: "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {

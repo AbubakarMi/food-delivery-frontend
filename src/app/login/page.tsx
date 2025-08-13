@@ -2,8 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -19,18 +18,20 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const { login } = useAuth();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      // Use the simplified login function from the auth hook
+      login(email, password);
       toast({ title: "Login Successful", description: "Welcome back!" });
       router.push('/');
     } catch (error: any) {
       toast({
         title: "Login Failed",
-        description: error.message,
+        description: "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {

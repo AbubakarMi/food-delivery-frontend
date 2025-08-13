@@ -6,8 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -30,7 +28,7 @@ const paymentMethods = [
 ];
 
 export default function AccountPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -42,7 +40,7 @@ export default function AccountPage() {
 
   const handleLogout = async () => {
     try {
-      await signOut(auth);
+      logout();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
       router.push('/');
     } catch (error: any) {
@@ -82,7 +80,7 @@ export default function AccountPage() {
                                 <AvatarImage src="https://placehold.co/128x128" data-ai-hint="user avatar" />
                                 <AvatarFallback><User className="w-12 h-12" /></AvatarFallback>
                             </Avatar>
-                            <CardTitle>John Doe</CardTitle>
+                            <CardTitle>{user.displayName || 'User'}</CardTitle>
                             <CardDescription>{user.email}</CardDescription>
                         </CardHeader>
                         <CardContent>

@@ -1,32 +1,84 @@
 
 'use client';
 
-import { useState, useEffect, createContext, useContext, ReactNode } from 'react';
-import { User, onAuthStateChanged } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from 'react';
+
+// This is a mock user object. In a real app, you'd get this from your backend.
+const mockUser = {
+  uid: 'mock-user-123',
+  email: 'customer@example.com',
+  displayName: 'John Doe',
+};
+
+// Define a mock User type that matches the structure of the mockUser object.
+// In a real Firebase app, this would be `import type { User } from 'firebase/auth';`
+interface User {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+}
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  login: (email: string, pass: string) => void;
+  logout: () => void;
+  signup: (email: string, pass: string) => void;
 }
 
-const AuthContext = createContext<AuthContextType>({ user: null, loading: true });
+const AuthContext = createContext<AuthContextType>({ 
+    user: null, 
+    loading: true,
+    login: () => {},
+    logout: () => {},
+    signup: () => {},
+});
+
+const AUTH_STORAGE_KEY = 'foodie-go-auth-user';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
+    // Check if a user session exists in localStorage
+    try {
+        const storedUser = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (storedUser) {
+            setUser(JSON.parse(storedUser));
+        }
+    } catch (error) {
+        console.error("Failed to parse user from localStorage", error);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+    setLoading(false);
+  }, []);
 
-    return () => unsubscribe();
+  const login = useCallback((email: string, pass: string) => {
+    setLoading(true);
+    // Any email/password is valid for now.
+    const userToLogin = { ...mockUser, email: email };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
+    setUser(userToLogin);
+    setLoading(false);
+  }, []);
+
+  const signup = useCallback((email: string, pass: string) => {
+    setLoading(true);
+     // Any email/password is valid for now.
+    const userToLogin = { ...mockUser, email: email };
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
+    setUser(userToLogin);
+    setLoading(false);
+  }, []);
+
+  const logout = useCallback(() => {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, signup }}>
       {children}
     </AuthContext.Provider>
   );
