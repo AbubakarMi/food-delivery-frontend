@@ -1,16 +1,37 @@
+
 'use client';
 
 import { useFavorites } from '@/hooks/use-favorites';
 import { getAllRestaurants } from '@/lib/data';
 import RestaurantCard from '@/components/restaurant-card';
-import { Heart } from 'lucide-react';
+import { Heart, Loader2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function FavoritesPage() {
   const { favorites, isLoaded } = useFavorites();
   const allRestaurants = getAllRestaurants();
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login?redirect=/favorites');
+    }
+  }, [user, loading, router]);
+
 
   const favoriteRestaurants = allRestaurants.filter(r => favorites.includes(r.id));
+  
+  if (loading || !user) {
+    return (
+        <div className="flex items-center justify-center h-screen">
+            <Loader2 className="h-16 w-16 animate-spin text-primary" />
+        </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-12">

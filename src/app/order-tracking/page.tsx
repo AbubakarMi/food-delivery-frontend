@@ -1,10 +1,13 @@
 
 'use client';
 
+import { useEffect } from 'react';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Bike, CookingPot, Package, User } from "lucide-react";
+import { CheckCircle, Bike, CookingPot, Package, User, Loader2 } from "lucide-react";
 
 const steps = [
     { name: "Confirmed", icon: CheckCircle, status: "completed" },
@@ -14,6 +17,23 @@ const steps = [
 ];
 
 export default function OrderTrackingPage() {
+    const { user, loading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!loading && !user) {
+            router.push('/login?redirect=/order-tracking');
+        }
+    }, [user, loading, router]);
+
+    if (loading || !user) {
+        return (
+            <div className="flex items-center justify-center h-screen">
+                <Loader2 className="h-16 w-16 animate-spin text-primary" />
+            </div>
+        );
+    }
+
     return (
         <div className="bg-primary/5 min-h-screen">
             <div className="container mx-auto px-4 py-12">
