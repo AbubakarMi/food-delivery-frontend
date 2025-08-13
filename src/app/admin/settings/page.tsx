@@ -38,8 +38,8 @@ export default function AdminSettingsPage() {
                             <Input id="appName" defaultValue="Foodie Go" />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="deliveryFee">Default Delivery Fee ($)</Label>
-                            <Input id="deliveryFee" type="number" defaultValue="2.50" />
+                            <Label htmlFor="deliveryFee">Default Delivery Fee (₦)</Label>
+                            <Input id="deliveryFee" type="number" defaultValue="1500" />
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="commissionRate">Restaurant Commission Rate (%)</Label>

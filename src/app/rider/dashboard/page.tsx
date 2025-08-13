@@ -17,13 +17,13 @@ import LogoutDialog from '@/components/logout-dialog';
 import { useToast } from '@/hooks/use-toast';
 
 const availableDeliveries = [
-  { id: 'DEL001', restaurant: 'Pizza Palace', destination: '123 Main St', distance: '2.5 km' },
-  { id: 'DEL002', restaurant: 'The Vegan Spot', destination: '456 Oak Ave', distance: '4.1 km' },
+  { id: 'DEL001', restaurant: 'Gidan Abinci Mai Dadi', destination: 'No 123, Layin Fagge', distance: '2.5 km' },
+  { id: 'DEL002', restaurant: 'Dandalin Kayan Ganye', destination: 'No 456, Titin Gwarzo', distance: '4.1 km' },
 ];
 
 const deliveryHistory = [
-  { id: 'DEL000', restaurant: 'Sushi Central', date: '2023-10-27', earnings: 5.50 },
-  { id: 'DEL999', restaurant: 'Shawarma King', date: '2023-10-27', earnings: 4.75 },
+  { id: 'DEL000', restaurant: 'Gidan Sushi', date: '2023-10-27', earnings: 2500 },
+  { id: 'DEL999', restaurant: 'Sarki Shawarma', date: '2023-10-27', earnings: 2000 },
 ]
 
 export default function RiderDashboardPage() {
@@ -55,12 +55,12 @@ export default function RiderDashboardPage() {
             </Avatar>
             <div>
               <h1 className="text-3xl font-bold font-headline">Rider Dashboard</h1>
-              <p className="text-muted-foreground">Welcome back, {user?.displayName}!</p>
+              <p className="text-muted-foreground">Barka da dawowa, {user?.displayName}!</p>
             </div>
           </div>
           <div className="flex items-center gap-4 mt-4 sm:mt-0">
              <div className="flex items-center gap-2">
-                <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
+                <Label htmlFor="online-toggle" className="font-semibold text-lg">Shiga Aiki</Label>
                 <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
              </div>
              <Button variant="outline" size="icon" asChild>
@@ -79,30 +79,30 @@ export default function RiderDashboardPage() {
         {/* Earnings Summary */}
         <Card className="mb-8 bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
           <CardHeader>
-            <CardTitle className="text-2xl flex items-center gap-2"><DollarSign/>Today's Earnings</CardTitle>
+            <CardTitle className="text-2xl flex items-center gap-2"><DollarSign/>Abin da ka samu yau</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-5xl font-bold">$45.70</p>
-            <p className="opacity-80">3 deliveries completed</p>
+            <p className="text-5xl font-bold">₦25,750</p>
+            <p className="opacity-80">Ka kai oda 3</p>
           </CardContent>
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Available Deliveries */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><List/> Available Deliveries</h2>
+            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><List/> Ayyukan da ke Akwai</h2>
             <div className="space-y-4">
               {availableDeliveries.map(delivery => (
                 <Card key={delivery.id}>
                   <CardContent className="p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                       <p className="font-bold">{delivery.restaurant}</p>
-                      <p className="text-sm text-muted-foreground">To: {delivery.destination}</p>
+                      <p className="text-sm text-muted-foreground">Zuwa: {delivery.destination}</p>
                       <Badge variant="secondary" className="mt-2">{delivery.distance}</Badge>
                     </div>
                     <div className="flex gap-2 self-stretch sm:self-center">
                         <Button variant="outline" size="icon"><Navigation/></Button>
-                        <Button className="w-full sm:w-auto"><CheckCircle className="mr-2"/>Accept</Button>
+                        <Button className="w-full sm:w-auto"><CheckCircle className="mr-2"/>Karba</Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -112,15 +112,15 @@ export default function RiderDashboardPage() {
 
           {/* Delivery History */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><History/> Delivery History</h2>
+            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><History/> Tarihin Ayyuka</h2>
             <Card>
                 <CardContent className="p-4">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Restaurant</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead className="text-right">Earnings</TableHead>
+                                <TableHead>Gidan Abinci</TableHead>
+                                <TableHead>Kwanan Wata</TableHead>
+                                <TableHead className="text-right">Abin da ka samu</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -128,7 +128,7 @@ export default function RiderDashboardPage() {
                                 <TableRow key={item.id}>
                                     <TableCell className="font-medium">{item.restaurant}</TableCell>
                                     <TableCell>{item.date}</TableCell>
-                                    <TableCell className="text-right font-mono">${item.earnings.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-mono">₦{item.earnings.toFixed(2)}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

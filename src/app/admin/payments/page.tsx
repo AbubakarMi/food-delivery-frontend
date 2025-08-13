@@ -12,11 +12,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal, FileText, RefreshCw } from 'lucide-react';
 
 const initialPayments = [
-  { id: 'PAY-2024-001', customer: 'John Doe', restaurant: 'Pizza Palace', amount: 25.99, status: 'Success', date: '2023-10-28' },
-  { id: 'PAY-2024-002', customer: 'Jane Smith', restaurant: 'The Vegan Spot', amount: 18.50, status: 'Success', date: '2023-10-27' },
-  { id: 'PAY-2024-003', customer: 'Bob Johnson', restaurant: 'Shawarma King', amount: 14.98, status: 'Failed', date: '2023-10-26' },
-  { id: 'PAY-2024-004', customer: 'Alice Williams', restaurant: 'Sushi Central', amount: 45.00, status: 'Pending', date: '2023-10-25' },
-  { id: 'PAY-2024-005', customer: 'Charlie Davis', restaurant: 'Pizza Palace', amount: 32.50, status: 'Success', date: '2023-10-24' },
+  { id: 'PAY-2024-001', customer: 'Adamu Bello', restaurant: 'Gidan Abinci Mai Dadi', amount: 12500, status: 'Success', date: '2023-10-28' },
+  { id: 'PAY-2024-002', customer: 'Fatima Garba', restaurant: 'Dandalin Kayan Ganye', amount: 8500, status: 'Success', date: '2023-10-27' },
+  { id: 'PAY-2024-003', customer: 'Musa Ibrahim', restaurant: 'Sarki Shawarma', amount: 7500, status: 'Failed', date: '2023-10-26' },
+  { id: 'PAY-2024-004', customer: 'Aisha Lawal', restaurant: 'Gidan Sushi', amount: 22000, status: 'Pending', date: '2023-10-25' },
+  { id: 'PAY-2024-005', customer: 'Bello Sani', restaurant: 'Gidan Abinci Mai Dadi', amount: 15000, status: 'Success', date: '2023-10-24' },
 ];
 
 const getStatusBadge = (status: string) => {
@@ -77,7 +77,7 @@ export default function AdminPaymentsPage() {
                                     <TableCell>{payment.restaurant}</TableCell>
                                     <TableCell>{payment.date}</TableCell>
                                     <TableCell>{getStatusBadge(payment.status)}</TableCell>
-                                    <TableCell className="text-right font-mono">${payment.amount.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-mono">₦{payment.amount.toFixed(2)}</TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>

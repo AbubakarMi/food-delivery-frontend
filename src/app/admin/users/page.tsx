@@ -12,10 +12,10 @@ import { MoreHorizontal, View, Trash2 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 
 const users = [
-  { id: 'usr001', name: 'John Doe', email: 'john@example.com', role: 'Customer', joinDate: '2023-01-15', status: true },
-  { id: 'usr002', name: 'Pizza Palace', email: 'vendor@pizza.com', role: 'Restaurant', joinDate: '2023-02-20', status: true },
-  { id: 'usr003', name: 'Alex Smith', email: 'rider@example.com', role: 'Rider', joinDate: '2023-03-10', status: false },
-  { id: 'usr004', name: 'Jane Smith', email: 'jane@example.com', role: 'Customer', joinDate: '2023-04-05', status: true },
+  { id: 'usr001', name: 'Adamu Bello', email: 'adamu@example.com', role: 'Customer', joinDate: '2023-01-15', status: true },
+  { id: 'usr002', name: 'Gidan Abinci Mai Dadi', email: 'vendor@gidanabinci.com', role: 'Restaurant', joinDate: '2023-02-20', status: true },
+  { id: 'usr003', name: 'Suleiman Abubakar', email: 'rider@example.com', role: 'Rider', joinDate: '2023-03-10', status: false },
+  { id: 'usr004', name: 'Fatima Garba', email: 'fatima@example.com', role: 'Customer', joinDate: '2023-04-05', status: true },
 ];
 
 const getRoleBadge = (role: string) => {
@@ -102,4 +102,3 @@ export default function AdminUserManagementPage() {
     </div>
   );
 }
-

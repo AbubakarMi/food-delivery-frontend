@@ -8,26 +8,26 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsive
 import { DollarSign, ShoppingBag, Star, ArrowUp } from 'lucide-react';
 
 const summaryData = [
-  { title: "Today's Revenue", value: "$1,250", change: "+11%", icon: DollarSign, color: "text-green-500" },
+  { title: "Today's Revenue", value: "₦85,250", change: "+11%", icon: DollarSign, color: "text-green-500" },
   { title: "Today's Orders", value: "64", change: "+5%", icon: ShoppingBag, color: "text-blue-500" },
   { title: "Average Rating", value: "4.8", change: "+0.1", icon: Star, color: "text-yellow-500" },
 ];
 
 const weeklyRevenue = [
-  { name: 'Mon', revenue: 4000 },
-  { name: 'Tue', revenue: 3000 },
-  { name: 'Wed', revenue: 5000 },
-  { name: 'Thu', revenue: 4500 },
-  { name: 'Fri', revenue: 6000 },
-  { name: 'Sat', revenue: 8000 },
-  { name: 'Sun', revenue: 7500 },
+  { name: 'Mon', revenue: 400000 },
+  { name: 'Tue', revenue: 300000 },
+  { name: 'Wed', revenue: 500000 },
+  { name: 'Thu', revenue: 450000 },
+  { name: 'Fri', revenue: 600000 },
+  { name: 'Sat', revenue: 800000 },
+  { name: 'Sun', revenue: 750000 },
 ];
 
 const recentOrders = [
-  { id: "ORD456", customer: "John Doe", total: 25.99, status: "Preparing" },
-  { id: "ORD457", customer: "Jane Smith", total: 18.50, status: "Delivered" },
-  { id: "ORD458", customer: "Bob Johnson", total: 45.00, status: "Delivered" },
-  { id: "ORD459", customer: "Alice Williams", total: 12.75, status: "Pending" },
+  { id: "ORD456", customer: "Adamu Bello", total: 12500, status: "Preparing" },
+  { id: "ORD457", customer: "Fatima Garba", total: 8500, status: "Delivered" },
+  { id: "ORD458", customer: "Musa Ibrahim", total: 22000, status: "Delivered" },
+  { id: "ORD459", customer: "Aisha Lawal", total: 6000, status: "Pending" },
 ];
 
 export default function DashboardPage() {
@@ -68,7 +68,7 @@ export default function DashboardPage() {
               <BarChart data={weeklyRevenue}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value / 1000}k`} />
+                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `₦${value / 1000}k`} />
                 <Tooltip 
                   cursor={{fill: 'hsl(var(--accent))'}}
                   contentStyle={{
@@ -76,6 +76,7 @@ export default function DashboardPage() {
                     border: '1px solid hsl(var(--border))',
                     borderRadius: 'var(--radius)',
                   }}
+                  formatter={(value: number) => `₦${value.toLocaleString()}`}
                 />
                 <Legend iconType="circle" />
                 <Bar dataKey="revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
@@ -109,7 +110,7 @@ export default function DashboardPage() {
                         order.status === 'Delivered' ? 'secondary' : order.status === 'Preparing' ? 'default' : 'outline'
                       }>{order.status}</Badge>
                     </TableCell>
-                    <TableCell className="text-right">${order.total.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">₦{order.total.toFixed(2)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

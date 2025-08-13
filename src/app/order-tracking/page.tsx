@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, Bike, CookingPot, Package, User, Loader2 } from "lucide-react";
 
 const steps = [
-    { name: "Confirmed", icon: CheckCircle, status: "completed" },
-    { name: "Preparing", icon: CookingPot, status: "completed" },
-    { name: "On its way", icon: Bike, status: "active" },
-    { name: "Delivered", icon: Package, status: "pending" },
+    { name: "An Karba", icon: CheckCircle, status: "completed" },
+    { name: "Ana Hada wa", icon: CookingPot, status: "completed" },
+    { name: "An Dauko", icon: Bike, status: "active" },
+    { name: "An Kawo", icon: Package, status: "pending" },
 ];
 
 export default function OrderTrackingPage() {
@@ -68,8 +68,8 @@ export default function OrderTrackingPage() {
                                     <User className="h-8 w-8 text-muted-foreground"/>
                                 </div>
                                 <div>
-                                    <p className="font-bold text-lg">Alex Smith</p>
-                                    <p className="text-muted-foreground">Honda Activa - AB 1234</p>
+                                    <p className="font-bold text-lg">Suleiman Abubakar</p>
+                                    <p className="text-muted-foreground">Bajaj Boxer - KN 123 AB</p>
                                     <Button variant="outline" size="sm" className="mt-2">Contact</Button>
                                 </div>
                             </CardContent>
@@ -115,17 +115,17 @@ export default function OrderTrackingPage() {
                                 <h4 className="font-semibold">Order Summary</h4>
                                 <div className="text-sm space-y-2">
                                     <div className="flex justify-between">
-                                        <span>Margherita Pizza x 1</span>
-                                        <span>$12.99</span>
+                                        <span>Pizza Margherita x 1</span>
+                                        <span>₦6500.00</span>
                                     </div>
                                     <div className="flex justify-between">
-                                        <span>Garlic Bread x 2</span>
-                                        <span>$11.98</span>
+                                        <span>Gurasa da Tafarnuwa x 2</span>
+                                        <span>₦6000.00</span>
                                     </div>
                                     <Separator className="my-2"/>
                                     <div className="flex justify-between font-bold">
                                         <span>Total</span>
-                                        <span>$24.97</span>
+                                        <span>₦12500.00</span>
                                     </div>
                                 </div>
                             </CardContent>

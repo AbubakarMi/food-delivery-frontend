@@ -14,13 +14,13 @@ import { Separator } from '@/components/ui/separator';
 import LogoutDialog from '@/components/logout-dialog';
 
 const addresses = [
-    { id: 1, type: 'Home', line1: '123 Foodie Lane', city: 'Flavor Town', zip: '12345' },
-    { id: 2, type: 'Work', line1: '456 Business Blvd', city: 'Flavor Town', zip: '12345' },
+    { id: 1, type: 'Home', line1: 'No 15, Gidan Biki', city: 'Kano', zip: '700212' },
+    { id: 2, type: 'Work', line1: 'Shop 45, Kasuwar Rimi', city: 'Kano', zip: '700222' },
 ];
 
 const orderHistory = [
-    { id: 'ORD123', date: '2023-10-28', total: 25.99, status: 'Delivered', restaurant: 'Pizza Palace' },
-    { id: 'ORD124', date: '2023-10-25', total: 18.50, status: 'Delivered', restaurant: 'The Vegan Spot' },
+    { id: 'ORD123', date: '2023-10-28', total: 12500, status: 'Delivered', restaurant: 'Gidan Abinci Mai Dadi' },
+    { id: 'ORD124', date: '2023-10-25', total: 8500, status: 'Delivered', restaurant: 'Dandalin Kayan Ganye' },
 ];
 
 const paymentMethods = [
@@ -140,7 +140,7 @@ export default function AccountPage() {
                                             <p className="text-sm text-muted-foreground">{order.restaurant} - {order.date}</p>
                                         </div>
                                         <div className="text-right">
-                                             <p className="font-bold text-lg">${order.total.toFixed(2)}</p>
+                                             <p className="font-bold text-lg">₦{order.total.toFixed(2)}</p>
                                              <p className="text-sm text-green-600 font-semibold">{order.status}</p>
                                         </div>
                                     </div>

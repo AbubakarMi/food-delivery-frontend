@@ -24,9 +24,9 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 
 const initialRiders = [
-  { id: 'rider001', name: 'Alex Smith', email: 'alex.smith@example.com', phone: '123-456-7890', vehicle: 'Honda Activa - AB 1234', status: true, joinDate: '2023-03-10' },
-  { id: 'rider002', name: 'Maria Garcia', email: 'maria.garcia@example.com', phone: '234-567-8901', vehicle: 'Vespa Sprint - CD 5678', status: false, joinDate: '2023-05-12' },
-  { id: 'rider003', name: 'David Lee', email: 'david.lee@example.com', phone: '345-678-9012', vehicle: 'Yamaha NMAX - EF 9012', status: true, joinDate: '2023-07-21' },
+  { id: 'rider001', name: 'Suleiman Abubakar', email: 'sule.abubakar@example.com', phone: '080-1234-5678', vehicle: 'Bajaj Boxer - KN 123 AB', status: true, joinDate: '2023-03-10' },
+  { id: 'rider002', name: 'Zainab Idris', email: 'zainab.idris@example.com', phone: '090-2345-6789', vehicle: 'TVS Star - KD 456 CD', status: false, joinDate: '2023-05-12' },
+  { id: 'rider003', name: 'Garba Mohammed', email: 'garba.mohammed@example.com', phone: '070-3456-7890', vehicle: 'Daylong Star - BA 789 EF', status: true, joinDate: '2023-07-21' },
 ];
 
 export default function AdminRidersPage() {
@@ -190,7 +190,7 @@ export default function AdminRidersPage() {
                             </div>
                              <div className="grid grid-cols-4 items-center gap-4">
                                 <Label htmlFor="vehicle" className="text-right">Vehicle</Label>
-                                <Input id="vehicle" name="vehicle" placeholder="e.g. Honda Activa - AB 1234" defaultValue={editingRider?.vehicle || ''} className="col-span-3" required />
+                                <Input id="vehicle" name="vehicle" placeholder="e.g. Bajaj Boxer - KN 123 AB" defaultValue={editingRider?.vehicle || ''} className="col-span-3" required />
                             </div>
                         </div>
                         <DialogFooter>

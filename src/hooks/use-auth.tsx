@@ -16,25 +16,25 @@ const mockUsers: Record<string, User> = {
     'customer@example.com': {
         uid: 'mock-user-customer',
         email: 'customer@example.com',
-        displayName: 'John Doe',
+        displayName: 'Adamu Bello',
         role: 'customer',
     },
     'vendor@example.com': {
         uid: 'mock-user-vendor',
         email: 'vendor@example.com',
-        displayName: 'Pizza Palace',
+        displayName: 'Gidan Abinci Mai Dadi',
         role: 'vendor',
     },
     'rider@example.com': {
         uid: 'mock-user-rider',
         email: 'rider@example.com',
-        displayName: 'Alex Smith',
+        displayName: 'Suleiman Abubakar',
         role: 'rider',
     },
     'admin@example.com': {
         uid: 'mock-user-admin',
         email: 'admin@example.com',
-        displayName: 'Admin User',
+        displayName: 'Babban Admin',
         role: 'admin',
     }
 }
@@ -79,7 +79,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = useCallback((email: string, pass: string): User | null => {
     setLoading(true);
     // Any password is valid for now. Role is determined by email.
-    const userToLogin = mockUsers[email] || { ...mockUsers['customer@example.com'], email: email };
+    const userToLogin = mockUsers[email] || { ...mockUsers['customer@example.com'], email: email, displayName: "Sabon Aboki" };
     
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signup = useCallback((email: string, pass: string) => {
     setLoading(true);
      // Any email/password is valid for now. New signups are always customers.
-    const userToLogin: User = { uid: `mock-user-${new Date().getTime()}`, email, displayName: 'New User', role: 'customer' };
+    const userToLogin: User = { uid: `mock-user-${new Date().getTime()}`, email, displayName: 'Sabon Aboki', role: 'customer' };
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
     setLoading(false);

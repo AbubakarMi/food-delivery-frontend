@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,8 +9,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const cartItems = [
-    { id: 'm1', name: 'Margherita Pizza', price: 12.99, quantity: 1, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'margherita pizza' },
-    { id: 'm3', name: 'Garlic Bread', price: 5.99, quantity: 2, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'garlic bread' },
+    { id: 'm1', name: 'Pizza Margherita', price: 6500, quantity: 1, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'margherita pizza' },
+    { id: 'm3', name: 'Gurasa da Tafarnuwa', price: 3000, quantity: 2, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'garlic bread' },
 ];
 
 export default function StickyCartPreview() {
@@ -30,7 +31,7 @@ export default function StickyCartPreview() {
                             <div className="flex-grow">
                                 <p className="font-semibold text-sm">{item.name}</p>
                                 <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
-                                <p className="font-semibold text-sm">${(item.price * item.quantity).toFixed(2)}</p>
+                                <p className="font-semibold text-sm">₦{(item.price * item.quantity).toFixed(2)}</p>
                             </div>
                             <Button variant="ghost" size="icon" className="h-8 w-8">
                                 <Trash2 className="h-4 w-4"/>
@@ -49,7 +50,7 @@ export default function StickyCartPreview() {
                     <Separator />
                     <div className="flex justify-between font-bold text-lg">
                         <p>Subtotal</p>
-                        <p>${subtotal.toFixed(2)}</p>
+                        <p>₦{subtotal.toFixed(2)}</p>
                     </div>
                     <Button size="lg" asChild>
                         <Link href="/checkout">Go to Checkout</Link>
