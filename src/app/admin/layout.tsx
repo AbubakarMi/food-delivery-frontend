@@ -96,7 +96,7 @@ export default function AdminLayout({
       <div className="flex min-h-screen bg-background dark">
         <AdminSidebar />
         <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1">{children}</div>
+          <div className="p-4 sm:p-6 lg:p-8 flex-1 text-foreground">{children}</div>
         </SidebarInset>
       </div>
     </SidebarProvider>
