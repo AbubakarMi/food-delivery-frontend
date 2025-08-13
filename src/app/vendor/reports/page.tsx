@@ -1,39 +1,48 @@
 
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import type { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Download, FileText, BarChart2, DollarSign, ShoppingBag, Star, ChefHat } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
 
 const reportData = {
-    period: "October 2023",
     totalRevenue: 8540500.50,
     totalOrders: 482,
     averageOrderValue: 17718.88,
     bestSellingItems: [
-        { name: "Pizza Margherita", quantity: 250 },
-        { name: "Pizza mai nama", quantity: 180 },
-        { name: "Gurasa da Tafarnuwa", quantity: 350 },
+        { name: "Margherita Pizza", quantity: 250 },
+        { name: "Pepperoni Pizza", quantity: 180 },
+        { name: "Garlic Bread", quantity: 350 },
     ]
 }
 
 export default function VendorReportsPage() {
     const pdfRef = useRef<HTMLDivElement>(null);
+    const [currentDate, setCurrentDate] = useState('');
+
+    useEffect(() => {
+        const date = new Date();
+        const month = date.toLocaleString('default', { month: 'long' });
+        const year = date.getFullYear();
+        setCurrentDate(`${month} ${year}`);
+    }, []);
+
 
     const handleDownloadPdf = async () => {
         const input = pdfRef.current;
         if (input) {
             const { jsPDF } = await import('jspdf');
+            // The key is to make the captured element have a white background
+            input.style.backgroundColor = 'white';
             const canvas = await html2canvas(input, { 
                 scale: 2,
                 logging: false,
                 useCORS: true,
-                backgroundColor: null // Use transparent background for canvas
              });
+            input.style.backgroundColor = ''; // Revert back after capture
             const imgData = canvas.toDataURL('image/png');
             const pdf = new jsPDF('p', 'px', 'a4');
             const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -46,7 +55,7 @@ export default function VendorReportsPage() {
             let finalHeight = finalWidth / ratio;
             
             pdf.addImage(imgData, 'PNG', 0, 0, finalWidth, finalHeight);
-            pdf.save(`sales-report-${reportData.period.toLowerCase().replace(' ', '-')}.pdf`);
+            pdf.save(`sales-report-${currentDate.toLowerCase().replace(' ', '-')}.pdf`);
         }
     };
 
@@ -96,7 +105,7 @@ export default function VendorReportsPage() {
                     <div className="flex justify-between items-center">
                         <div>
                             <CardTitle>Monthly Sales Report</CardTitle>
-                            <CardDescription>Preview of your October 2023 sales report.</CardDescription>
+                            <CardDescription>Preview of your {currentDate} sales report.</CardDescription>
                         </div>
                         <Button onClick={handleDownloadPdf}>
                             <Download className="mr-2"/>
@@ -108,53 +117,56 @@ export default function VendorReportsPage() {
                     <div className="bg-muted p-8 border-2 border-dashed rounded-lg">
                         {/* PDF Preview */}
                         <div className="w-[595px] h-[842px] mx-auto bg-card text-card-foreground shadow-2xl overflow-hidden">
-                          <div ref={pdfRef} className="w-full h-full p-10 flex flex-col bg-card text-card-foreground">
+                          <div ref={pdfRef} className="w-full h-full p-10 flex flex-col bg-white text-black font-sans">
                               {/* PDF Header */}
-                              <header className="flex justify-between items-start pb-6 border-b-2 border-border">
-                                  <div>
-                                      <h1 className="text-3xl font-bold text-primary">Gidan Abinci Mai Dadi</h1>
-                                      <p className="text-sm text-muted-foreground">Sales Report</p>
+                              <header className="flex justify-between items-center pb-6 border-b-2 border-gray-100">
+                                  <div className="flex items-center gap-4">
+                                      <div className="bg-primary text-primary-foreground p-3 rounded-md">
+                                        <ChefHat className="w-8 h-8"/>
+                                      </div>
+                                      <div>
+                                        <h1 className="text-3xl font-bold text-primary">Vendor Sales Report</h1>
+                                        <p className="text-sm text-gray-500">Gidan Abinci Mai Dadi</p>
+                                      </div>
                                   </div>
                                   <div className="text-right">
-                                      <p className="font-semibold text-lg">{reportData.period}</p>
+                                      <p className="font-semibold text-lg">{currentDate}</p>
+                                      <p className="text-sm text-gray-500">Report Generated</p>
                                   </div>
                               </header>
 
                               {/* PDF Body */}
-                              <main className="flex-grow pt-8 space-y-12">
-                                  <div>
-                                      <h2 className="text-xl font-semibold mb-4">Sales Summary</h2>
-                                      <div className="grid grid-cols-3 gap-6 text-center">
-                                          <div className="bg-background/50 p-4 rounded-lg border">
-                                              <p className="text-muted-foreground text-sm font-medium">Total Revenue</p>
-                                              <p className="font-bold text-2xl text-green-500 mt-1">₦{reportData.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                                          </div>
-                                          <div className="bg-background/50 p-4 rounded-lg border">
-                                              <p className="text-muted-foreground text-sm font-medium">Total Orders</p>
-                                              <p className="font-bold text-2xl text-blue-500 mt-1">{reportData.totalOrders}</p>
-                                          </div>
-                                          <div className="bg-background/50 p-4 rounded-lg border">
-                                              <p className="text-muted-foreground text-sm font-medium">Avg. Order Value</p>
-                                              <p className="font-bold text-2xl text-yellow-500 mt-1">₦{reportData.averageOrderValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                                          </div>
+                              <main className="flex-grow pt-8 space-y-10">
+                                  <div className="grid grid-cols-3 gap-6">
+                                      <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                          <p className="text-gray-500 text-sm font-medium">Total Revenue</p>
+                                          <p className="font-bold text-2xl text-green-600 mt-1">₦{reportData.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                                      </div>
+                                      <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                          <p className="text-gray-500 text-sm font-medium">Total Orders</p>
+                                          <p className="font-bold text-2xl text-blue-600 mt-1">{reportData.totalOrders}</p>
+                                      </div>
+                                      <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                          <p className="text-gray-500 text-sm font-medium">Avg. Order Value</p>
+                                          <p className="font-bold text-2xl text-yellow-600 mt-1">₦{reportData.averageOrderValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                                       </div>
                                   </div>
 
                                   <div>
-                                      <h2 className="text-xl font-semibold mb-4">Best-Selling Items</h2>
-                                      <div className="border rounded-lg overflow-hidden">
+                                      <h2 className="text-xl font-semibold mb-3 text-gray-800">Best-Selling Items</h2>
+                                      <div className="border rounded-lg border-gray-100 overflow-hidden">
                                           <table className="w-full text-left">
-                                              <thead>
-                                                  <tr className="bg-muted/50 border-b">
-                                                      <th className="p-3 font-semibold text-sm">Item</th>
-                                                      <th className="p-3 font-semibold text-sm text-right">Quantity Sold</th>
+                                              <thead className="bg-slate-50 border-b border-gray-100">
+                                                  <tr>
+                                                      <th className="p-3 font-semibold text-sm text-gray-600">Item</th>
+                                                      <th className="p-3 font-semibold text-sm text-gray-600 text-right">Quantity Sold</th>
                                                   </tr>
                                               </thead>
                                               <tbody>
-                                                  {reportData.bestSellingItems.map((item, index) => (
-                                                    <tr key={item.name} className="border-b border-border last:border-0">
-                                                        <td className="p-3 font-medium">{item.name}</td>
-                                                        <td className="p-3 font-mono font-semibold text-right">{item.quantity}</td>
+                                                  {reportData.bestSellingItems.map((item) => (
+                                                    <tr key={item.name} className="border-b border-gray-100 last:border-0">
+                                                        <td className="p-3 font-medium text-gray-700">{item.name}</td>
+                                                        <td className="p-3 font-mono font-semibold text-gray-700 text-right">{item.quantity}</td>
                                                     </tr>
                                                   ))}
                                               </tbody>
@@ -163,13 +175,13 @@ export default function VendorReportsPage() {
                                   </div>
 
                                   <div>
-                                      <p className="font-semibold text-sm">Vendor Address:</p>
-                                      <p className="text-muted-foreground text-sm">No 20 emirs palace road</p>
+                                      <h3 className="text-base font-semibold text-gray-800">Vendor Information</h3>
+                                      <p className="text-gray-500 text-sm">No 20 emirs palace road</p>
                                   </div>
                               </main>
 
                               {/* PDF Footer */}
-                              <footer className="w-full text-center text-muted-foreground text-xs pt-6 mt-auto border-t">
+                              <footer className="w-full text-center text-gray-400 text-xs pt-6 mt-auto border-t border-gray-100">
                                   <p>Powered by <span className="font-bold text-primary">Devflux</span></p>
                               </footer>
                           </div>
