@@ -1,15 +1,17 @@
+
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  "projectId": "foodie-go-plrk5",
+  "appId": "1:979766592709:web:cfd299e5c95f2a88919cac",
+  "storageBucket": "foodie-go-plrk5.firebasestorage.app",
+  "apiKey": "AIzaSyAQLb2mwYwtmGz_SSy34dFaXTLy1yYGJxE",
+  "authDomain": "foodie-go-plrk5.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "979766592709"
 };
 
 // Initialize Firebase
