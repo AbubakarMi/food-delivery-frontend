@@ -1,0 +1,115 @@
+
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Map, DollarSign, History, Power, List, CheckCircle, Navigation } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+
+const availableDeliveries = [
+  { id: 'DEL001', restaurant: 'Pizza Palace', destination: '123 Main St', distance: '2.5 km' },
+  { id: 'DEL002', restaurant: 'The Vegan Spot', destination: '456 Oak Ave', distance: '4.1 km' },
+];
+
+const deliveryHistory = [
+  { id: 'DEL000', restaurant: 'Sushi Central', date: '2023-10-27', earnings: 5.50 },
+  { id: 'DEL999', restaurant: 'Shawarma King', date: '2023-10-27', earnings: 4.75 },
+]
+
+export default function RiderDashboardPage() {
+  return (
+    <div className="bg-primary/5 min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="container mx-auto">
+        {/* Header */}
+        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+          <div className="flex items-center gap-4">
+             <Avatar className="h-16 w-16 border-2 border-primary">
+                <AvatarImage src="https://placehold.co/100x100" data-ai-hint="rider avatar" />
+                <AvatarFallback>RD</AvatarFallback>
+            </Avatar>
+            <div>
+              <h1 className="text-3xl font-bold font-headline">Rider Dashboard</h1>
+              <p className="text-muted-foreground">Welcome back, Alex!</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 mt-4 sm:mt-0">
+            <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
+            <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
+             <Button variant="outline" size="icon">
+                <Power className="h-5 w-5"/>
+                <span className="sr-only">Logout</span>
+            </Button>
+          </div>
+        </header>
+
+        {/* Earnings Summary */}
+        <Card className="mb-8 bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-2xl flex items-center gap-2"><DollarSign/>Today's Earnings</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-5xl font-bold">$45.70</p>
+            <p className="opacity-80">3 deliveries completed</p>
+          </CardContent>
+        </Card>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Available Deliveries */}
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><List/> Available Deliveries</h2>
+            <div className="space-y-4">
+              {availableDeliveries.map(delivery => (
+                <Card key={delivery.id}>
+                  <CardContent className="p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                      <p className="font-bold">{delivery.restaurant}</p>
+                      <p className="text-sm text-muted-foreground">To: {delivery.destination}</p>
+                      <Badge variant="secondary" className="mt-2">{delivery.distance}</Badge>
+                    </div>
+                    <div className="flex gap-2 self-stretch sm:self-center">
+                        <Button variant="outline" size="icon"><Navigation/></Button>
+                        <Button className="w-full sm:w-auto"><CheckCircle className="mr-2"/>Accept</Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Delivery History */}
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold font-headline flex items-center gap-2"><History/> Delivery History</h2>
+            <Card>
+                <CardContent className="p-4">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Restaurant</TableHead>
+                                <TableHead>Date</TableHead>
+                                <TableHead className="text-right">Earnings</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {deliveryHistory.map(item => (
+                                <TableRow key={item.id}>
+                                    <TableCell className="font-medium">{item.restaurant}</TableCell>
+                                    <TableCell>{item.date}</TableCell>
+                                    <TableCell className="text-right font-mono">${item.earnings.toFixed(2)}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
