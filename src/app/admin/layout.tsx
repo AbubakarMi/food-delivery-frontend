@@ -151,7 +151,12 @@ export default function AdminLayout({
       <div className="flex min-h-screen bg-background dark">
         <AdminSidebar />
         <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1 text-foreground">{children}</div>
+          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
+            <main className="flex-grow">{children}</main>
+            <footer className="text-center text-xs text-muted-foreground pt-8">
+              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+            </footer>
+          </div>
         </SidebarInset>
       </div>
     </SidebarProvider>

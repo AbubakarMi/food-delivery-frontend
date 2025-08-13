@@ -33,8 +33,11 @@ export default function RiderLayout({
   }
 
   return (
-      <div className="bg-background min-h-screen">
-        {children}
+      <div className="bg-background min-h-screen flex flex-col">
+        <main className="flex-grow">{children}</main>
+        <footer className="text-center text-xs text-muted-foreground py-4">
+          <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+        </footer>
       </div>
   );
 }
