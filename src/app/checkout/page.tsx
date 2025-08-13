@@ -1,9 +1,14 @@
+'use client';
+
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { MapPin, CreditCard, Gift, Bike } from "lucide-react";
+import { MapPin, CreditCard, Gift, Bike, Loader2 } from "lucide-react";
 import Image from "next/image";
 
 const orderItems = [
@@ -12,10 +17,27 @@ const orderItems = [
 ];
 
 export default function CheckoutPage() {
+    const { user, loading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!loading && !user) {
+        router.push('/login?redirect=/checkout');
+        }
+    }, [user, loading, router]);
+
     const subtotal = orderItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
     const deliveryFee = 2.50;
     const taxes = subtotal * 0.08;
     const total = subtotal + deliveryFee + taxes;
+
+    if (loading || !user) {
+        return (
+            <div className="flex items-center justify-center h-screen">
+                <Loader2 className="h-16 w-16 animate-spin text-primary" />
+            </div>
+        )
+    }
 
     return (
         <div className="bg-primary/5">

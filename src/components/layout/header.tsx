@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChefHat, ShoppingCart, User, Menu, X, Heart } from 'lucide-react';
+import { ChefHat, ShoppingCart, User, Menu, X, Heart, LogIn } from 'lucide-react';
 import { useState } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useAuth } from '@/hooks/use-auth';
+import { Skeleton } from '../ui/skeleton';
 
 export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const { user, loading } = useAuth();
 
   const navLinks = [
     { href: '/', label: 'Home' },
@@ -40,9 +43,17 @@ export default function Header() {
             <Button variant="ghost" size="icon" asChild>
                 <Link href="/checkout"><ShoppingCart /></Link>
             </Button>
-            <Button variant="ghost" size="icon">
-              <User />
-            </Button>
+            {loading ? (
+                <Skeleton className="h-10 w-10 rounded-full" />
+            ) : user ? (
+                <Button variant="ghost" size="icon" asChild>
+                    <Link href="/account"><User /></Link>
+                </Button>
+            ) : (
+                <Button asChild>
+                    <Link href="/login"><LogIn className="mr-2"/>Login</Link>
+                </Button>
+            )}
           </div>
           
           {/* Mobile Nav */}
@@ -80,9 +91,17 @@ export default function Header() {
                     <Button variant="ghost" size="icon" className="w-16 h-16" asChild>
                         <Link href="/checkout" onClick={() => setMenuOpen(false)}><ShoppingCart className="w-8 h-8"/></Link>
                     </Button>
-                    <Button variant="ghost" size="icon" className="w-16 h-16">
-                      <User className="w-8 h-8"/>
-                    </Button>
+                    {loading ? (
+                        <Skeleton className="h-16 w-16 rounded-full" />
+                    ) : user ? (
+                        <Button variant="ghost" size="icon" className="w-16 h-16" asChild>
+                          <Link href="/account" onClick={() => setMenuOpen(false)}><User className="w-8 h-8"/></Link>
+                        </Button>
+                    ) : (
+                        <Button variant="ghost" size="icon" className="w-16 h-16" asChild>
+                          <Link href="/login" onClick={() => setMenuOpen(false)}><LogIn className="w-8 h-8"/></Link>
+                        </Button>
+                    )}
                   </div>
                 </div>
               </SheetContent>
