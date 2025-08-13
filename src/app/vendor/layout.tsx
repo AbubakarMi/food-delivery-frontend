@@ -24,7 +24,6 @@ import {
   Settings,
   BarChart3,
   ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -34,7 +33,8 @@ import { useSidebar } from '@/hooks/use-sidebar';
 
 function VendorSidebar() {
   const pathname = usePathname();
-  const { state, toggleSidebar } = useSidebar();
+  const { toggleSidebar } = useSidebar();
+  const { user } = useAuth();
 
   const menuItems = [
     { href: '/vendor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -79,7 +79,7 @@ function VendorSidebar() {
                 <AvatarFallback>V</AvatarFallback>
             </Avatar>
             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                <span className="font-semibold text-sm">Pizza Palace</span>
+                <span className="font-semibold text-sm">{user?.displayName || 'Vendor'}</span>
                 <span className="text-xs text-muted-foreground">Vendor</span>
             </div>
         </div>
@@ -105,13 +105,16 @@ export default function VendorLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login?redirect=/vendor/dashboard');
+    if (!loading) {
+        if (!user) {
+          router.push('/login?redirect=/vendor/dashboard');
+        } else if (user.role !== 'vendor') {
+          router.push('/');
+        }
     }
-    // Add role check here in the future
   }, [user, loading, router]);
 
-  if (loading || !user) {
+  if (loading || !user || user.role !== 'vendor') {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />

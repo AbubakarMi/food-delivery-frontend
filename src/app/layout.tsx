@@ -8,12 +8,19 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { AuthProvider } from '@/hooks/use-auth';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith('/admin');
+  const isVendor = pathname.startsWith('/vendor');
+  const isRider = pathname.startsWith('/rider');
+  const hideHeaderFooter = isAdmin || isVendor || isRider;
+
   useEffect(() => {
     const theme = localStorage.getItem('theme') || 'light';
     if (theme === 'dark') {
@@ -32,12 +39,12 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthProvider>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
+            <div className="flex flex-col min-h-screen">
+                {!hideHeaderFooter && <Header />}
+                <main className="flex-grow">{children}</main>
+                {!hideHeaderFooter && <Footer />}
+            </div>
+            <Toaster />
         </AuthProvider>
       </body>
     </html>

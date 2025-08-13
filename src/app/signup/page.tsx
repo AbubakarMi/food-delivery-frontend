@@ -27,7 +27,7 @@ export default function SignupPage() {
       // Use the simplified signup function from the auth hook
       signup(email, password);
       toast({ title: "Signup Successful", description: "Your account has been created." });
-      router.push('/');
+      router.push('/'); // Redirect to home page after signup
     } catch (error: any) {
       toast({
         title: "Signup Failed",
@@ -44,7 +44,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">Create an Account</CardTitle>
-          <CardDescription>Enter your email and password to sign up.</CardDescription>
+          <CardDescription>New accounts are created with the 'customer' role.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="space-y-4">

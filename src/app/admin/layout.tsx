@@ -77,13 +77,16 @@ export default function AdminLayout({
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login?redirect=/admin/dashboard');
+    if (!loading) {
+      if (!user) {
+        router.push('/login?redirect=/admin/dashboard');
+      } else if (user.role !== 'admin') {
+        router.push('/');
+      }
     }
-    // Add role check here in the future
   }, [user, loading, router]);
 
-  if (loading || !user) {
+  if (loading || !user || user.role !== 'admin') {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-16 w-16 animate-spin text-primary" />

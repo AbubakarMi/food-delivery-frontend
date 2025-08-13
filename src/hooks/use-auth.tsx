@@ -3,25 +3,47 @@
 
 import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from 'react';
 
-// This is a mock user object. In a real app, you'd get this from your backend.
-const mockUser = {
-  uid: 'mock-user-123',
-  email: 'customer@example.com',
-  displayName: 'John Doe',
-};
-
 // Define a mock User type that matches the structure of the mockUser object.
 // In a real Firebase app, this would be `import type { User } from 'firebase/auth';`
-interface User {
+export interface User {
   uid: string;
   email: string | null;
   displayName: string | null;
+  role: 'customer' | 'vendor' | 'rider' | 'admin';
 }
+
+const mockUsers: Record<string, User> = {
+    'customer@example.com': {
+        uid: 'mock-user-customer',
+        email: 'customer@example.com',
+        displayName: 'John Doe',
+        role: 'customer',
+    },
+    'vendor@example.com': {
+        uid: 'mock-user-vendor',
+        email: 'vendor@example.com',
+        displayName: 'Pizza Palace',
+        role: 'vendor',
+    },
+    'rider@example.com': {
+        uid: 'mock-user-rider',
+        email: 'rider@example.com',
+        displayName: 'Alex Smith',
+        role: 'rider',
+    },
+    'admin@example.com': {
+        uid: 'mock-user-admin',
+        email: 'admin@example.com',
+        displayName: 'Admin User',
+        role: 'admin',
+    }
+}
+
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, pass: string) => void;
+  login: (email: string, pass: string) => User | null;
   logout: () => void;
   signup: (email: string, pass: string) => void;
 }
@@ -29,7 +51,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({ 
     user: null, 
     loading: true,
-    login: () => {},
+    login: () => null,
     logout: () => {},
     signup: () => {},
 });
@@ -54,19 +76,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setLoading(false);
   }, []);
 
-  const login = useCallback((email: string, pass: string) => {
+  const login = useCallback((email: string, pass: string): User | null => {
     setLoading(true);
-    // Any email/password is valid for now.
-    const userToLogin = { ...mockUser, email: email };
+    // Any password is valid for now. Role is determined by email.
+    const userToLogin = mockUsers[email] || { ...mockUsers['customer@example.com'], email: email };
+    
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
     setLoading(false);
+    return userToLogin;
   }, []);
 
   const signup = useCallback((email: string, pass: string) => {
     setLoading(true);
-     // Any email/password is valid for now.
-    const userToLogin = { ...mockUser, email: email };
+     // Any email/password is valid for now. New signups are always customers.
+    const userToLogin: User = { uid: `mock-user-${new Date().getTime()}`, email, displayName: 'New User', role: 'customer' };
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
     setLoading(false);

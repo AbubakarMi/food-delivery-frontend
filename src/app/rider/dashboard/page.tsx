@@ -9,7 +9,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Map, DollarSign, History, Power, List, CheckCircle, Navigation } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 
 const availableDeliveries = [
   { id: 'DEL001', restaurant: 'Pizza Palace', destination: '123 Main St', distance: '2.5 km' },
@@ -22,6 +23,14 @@ const deliveryHistory = [
 ]
 
 export default function RiderDashboardPage() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  }
+
   return (
     <div className="bg-primary/5 min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="container mx-auto">
@@ -30,17 +39,17 @@ export default function RiderDashboardPage() {
           <div className="flex items-center gap-4">
              <Avatar className="h-16 w-16 border-2 border-primary">
                 <AvatarImage src="https://placehold.co/100x100" data-ai-hint="rider avatar" />
-                <AvatarFallback>RD</AvatarFallback>
+                <AvatarFallback>{user?.displayName?.charAt(0) ?? 'R'}</AvatarFallback>
             </Avatar>
             <div>
               <h1 className="text-3xl font-bold font-headline">Rider Dashboard</h1>
-              <p className="text-muted-foreground">Welcome back, Alex!</p>
+              <p className="text-muted-foreground">Welcome back, {user?.displayName}!</p>
             </div>
           </div>
           <div className="flex items-center gap-4 mt-4 sm:mt-0">
             <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
             <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
-             <Button variant="outline" size="icon">
+             <Button variant="outline" size="icon" onClick={handleLogout}>
                 <Power className="h-5 w-5"/>
                 <span className="sr-only">Logout</span>
             </Button>

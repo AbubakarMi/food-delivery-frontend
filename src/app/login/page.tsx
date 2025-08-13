@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
   const { login } = useAuth();
 
@@ -24,10 +25,34 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      // Use the simplified login function from the auth hook
-      login(email, password);
-      toast({ title: "Login Successful", description: "Welcome back!" });
-      router.push('/');
+      const loggedInUser = login(email, password);
+      
+      toast({ title: "Login Successful", description: `Welcome back, ${loggedInUser?.displayName}!` });
+      
+      const redirectParam = searchParams.get('redirect');
+
+      if (redirectParam) {
+        router.push(redirectParam);
+        return;
+      }
+      
+      // Redirect based on role
+      switch (loggedInUser?.role) {
+        case 'admin':
+          router.push('/admin/dashboard');
+          break;
+        case 'vendor':
+          router.push('/vendor/dashboard');
+          break;
+        case 'rider':
+          router.push('/rider/dashboard');
+          break;
+        case 'customer':
+        default:
+          router.push('/');
+          break;
+      }
+
     } catch (error: any) {
       toast({
         title: "Login Failed",
@@ -44,7 +69,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">Login</CardTitle>
-          <CardDescription>Enter your credentials to access your account.</CardDescription>
+          <CardDescription>Use a role-specific email to see different dashboards.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
@@ -53,7 +78,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder="customer@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -67,6 +92,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                placeholder="any password"
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
@@ -74,6 +100,9 @@ export default function LoginPage() {
               Login
             </Button>
           </form>
+            <div className="mt-4 text-center text-sm text-muted-foreground">
+                <p>Try: admin@example.com, vendor@example.com, rider@example.com, or any other email for a customer.</p>
+            </div>
           <div className="mt-4 text-center text-sm">
             Don't have an account?{' '}
             <Link href="/signup" className="underline">
