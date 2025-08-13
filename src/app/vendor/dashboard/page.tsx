@@ -1,10 +1,11 @@
 
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, Tooltip, Cell } from 'recharts';
 import { DollarSign, ShoppingBag, Star, ArrowUp } from 'lucide-react';
 import { ChartTooltip, ChartTooltipContent, ChartContainer } from '@/components/ui/chart';
 
@@ -14,7 +15,7 @@ const summaryData = [
   { title: "Average Rating", value: "4.8", change: "+0.1", icon: Star, color: "text-yellow-500" },
 ];
 
-const weeklyRevenue = [
+const weeklyRevenueData = [
   { name: 'Mon', revenue: 400000 },
   { name: 'Tue', revenue: 300000 },
   { name: 'Wed', revenue: 500000 },
@@ -32,6 +33,9 @@ const recentOrders = [
 ];
 
 export default function DashboardPage() {
+    const [activeIndex, setActiveIndex] = useState(weeklyRevenueData.length -1); // Default to last day
+    const activeDay = weeklyRevenueData[activeIndex];
+
   return (
     <div className="space-y-8">
       <div>
@@ -63,44 +67,70 @@ export default function DashboardPage() {
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle as="h2">Weekly Revenue</CardTitle>
+            <CardDescription>
+                Select a day to view details. Currently showing <span className="font-bold text-primary">{activeDay.name}</span>.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="pl-2">
+          <CardContent className="pl-2 flex flex-col gap-4">
+             <div className="text-3xl font-bold text-primary">
+                {new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(activeDay.revenue)}
+            </div>
             <ChartContainer
                 config={{
                     revenue: {
                         label: "Revenue",
-                        color: "hsl(var(--primary))",
+                        color: "hsl(var(--muted))",
+                        active: "hsl(var(--primary))",
                     },
                 }}
-                className="min-h-[300px]"
+                className="h-[150px] w-full"
                 >
-                <BarChart data={weeklyRevenue}>
-                    <CartesianGrid vertical={false} />
+                <BarChart 
+                    accessibilityLayer
+                    data={weeklyRevenueData}
+                    margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
+                    onMouseMove={(state) => {
+                        if (state.isTooltipActive && state.activeTooltipIndex !== undefined) {
+                            setActiveIndex(state.activeTooltipIndex);
+                        }
+                    }}
+                >
                     <XAxis
-                    dataKey="name"
-                    tickLine={false}
-                    tickMargin={10}
-                    axisLine={false}
-                    />
-                    <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={10}
-                    tickFormatter={(value) => `₦${value / 1000}k`}
+                        dataKey="name"
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={10}
+                        tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
                     />
                     <Tooltip
-                    cursor={false}
-                    content={
-                        <ChartTooltipContent
-                        formatter={(value) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(value as number)}
-                        />
-                    }
+                        cursor={{ fill: 'hsl(var(--background))' }}
+                        content={
+                           <ChartTooltipContent
+                                hideLabel
+                                hideIndicator
+                                formatter={(value, name, item) => (
+                                    <div className="flex flex-col items-start gap-1">
+                                        <span className="font-bold text-lg text-primary">{item.payload.name}</span>
+                                        <span className="text-sm text-muted-foreground">
+                                            {new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(value as number)}
+                                        </span>
+                                    </div>
+                                )}
+                            />
+                        }
                     />
                     <Bar
-                    dataKey="revenue"
-                    fill="var(--color-revenue)"
-                    radius={8}
-                    />
+                        dataKey="revenue"
+                        radius={8}
+                        onClick={(data, index) => setActiveIndex(index)}
+                    >
+                         {weeklyRevenueData.map((_, index) => (
+                            <Cell 
+                                key={`cell-${index}`} 
+                                fill={index === activeIndex ? 'var(--color-active)' : 'var(--color-revenue)'}
+                            />
+                        ))}
+                    </Bar>
                 </BarChart>
             </ChartContainer>
           </CardContent>
@@ -110,6 +140,7 @@ export default function DashboardPage() {
         <Card className="lg:col-span-3">
           <CardHeader>
             <CardTitle as="h2">Recent Orders</CardTitle>
+            <CardDescription>A list of your most recent orders.</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -131,7 +162,7 @@ export default function DashboardPage() {
                         order.status === 'Delivered' ? 'secondary' : order.status === 'Preparing' ? 'default' : 'outline'
                       }>{order.status}</Badge>
                     </TableCell>
-                    <TableCell className="text-right">₦{order.total.toFixed(2)}</TableCell>
+                    <TableCell className="text-right font-mono">₦{order.total.toFixed(2)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
