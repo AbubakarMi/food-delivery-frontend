@@ -1,8 +1,9 @@
+
 'use client';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChefHat, ShoppingCart, User, Menu, X, Heart, LogIn } from 'lucide-react';
+import { ChefHat, ShoppingCart, User, Menu, X, Heart, LogIn, PackageTrack } from 'lucide-react';
 import { useState } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
@@ -15,6 +16,7 @@ export default function Header() {
   const navLinks = [
     { href: '/', label: 'Home' },
     { href: '/favorites', label: 'Favorites' },
+    { href: '/order-tracking', label: 'Track Order' },
     { href: '/checkout', label: 'Checkout' },
   ];
 

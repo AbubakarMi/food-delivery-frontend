@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -10,7 +11,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, Pizza, Vegan, Soup, UtensilsCrossed } from 'lucide-react';
+import { Search, Pizza, Vegan, Soup, UtensilsCrossed, GlassWater } from 'lucide-react';
 import RestaurantCard from '@/components/restaurant-card';
 import MealCard from '@/components/meal-card';
 import SmartRecommendationsSection from '@/components/smart-recommendations-section';
@@ -18,9 +19,9 @@ import { getPopularRestaurants, getFeaturedMeals } from '@/lib/data';
 
 const categories = [
   { name: 'Pizza', icon: Pizza },
+  { name: 'Shawarma', icon: UtensilsCrossed },
+  { name: 'Drinks', icon: GlassWater },
   { name: 'Vegan', icon: Vegan },
-  { name: 'Sushi', icon: Soup },
-  { name: 'Asian', icon: UtensilsCrossed },
 ];
 
 export default function Home() {
