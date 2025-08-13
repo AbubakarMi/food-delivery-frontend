@@ -1,6 +1,9 @@
 
 'use client';
 
+import { useRef } from 'react';
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Download, FileText, BarChart2, DollarSign, ShoppingBag, Star } from 'lucide-react';
@@ -19,6 +22,33 @@ const reportData = {
 }
 
 export default function VendorReportsPage() {
+    const pdfRef = useRef<HTMLDivElement>(null);
+
+    const handleDownloadPdf = () => {
+        const input = pdfRef.current;
+        if (input) {
+            html2canvas(input, { scale: 2 }).then((canvas) => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'px', 'a4');
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const canvasWidth = canvas.width;
+                const canvasHeight = canvas.height;
+                const ratio = canvasWidth / canvasHeight;
+                const width = pdfWidth;
+                const height = width / ratio;
+
+                let finalHeight = height;
+                if(height > pdfHeight) {
+                    finalHeight = pdfHeight;
+                }
+
+                pdf.addImage(imgData, 'PNG', 0, 0, width, finalHeight);
+                pdf.save(`sales-report-${reportData.period.toLowerCase().replace(' ', '-')}.pdf`);
+            });
+        }
+    };
+
 
     return (
         <div className="space-y-8">
@@ -67,7 +97,7 @@ export default function VendorReportsPage() {
                             <CardTitle>Monthly Sales Report</CardTitle>
                             <CardDescription>Preview of your October 2023 sales report.</CardDescription>
                         </div>
-                        <Button>
+                        <Button onClick={handleDownloadPdf}>
                             <Download className="mr-2"/>
                             Download PDF
                         </Button>
@@ -76,7 +106,7 @@ export default function VendorReportsPage() {
                 <CardContent>
                     <div className="bg-background p-8 border-2 border-dashed rounded-lg">
                         {/* PDF Preview */}
-                        <div className="w-full max-w-2xl mx-auto bg-card text-card-foreground shadow-2xl rounded-lg font-sans">
+                        <div ref={pdfRef} className="w-full max-w-2xl mx-auto bg-card text-card-foreground shadow-2xl rounded-lg font-sans">
                             {/* PDF Header */}
                             <div className="bg-primary text-primary-foreground p-6 rounded-t-lg">
                                 <div className="flex justify-between items-center">
