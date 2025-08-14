@@ -16,6 +16,7 @@ import RestaurantCard from '@/components/restaurant-card';
 import MealCard from '@/components/meal-card';
 import SmartRecommendationsSection from '@/components/smart-recommendations-section';
 import { getPopularRestaurants, getFeaturedMeals } from '@/lib/data';
+import OrderAssistantTrigger from '@/components/order-assistant-trigger';
 
 const categories = [
   { name: 'Jollof', icon: Utensils },
@@ -141,6 +142,7 @@ export default function Home() {
         </div>
       </section>
 
+      <OrderAssistantTrigger />
     </div>
   );
 }
