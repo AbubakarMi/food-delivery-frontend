@@ -6,6 +6,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -23,7 +33,6 @@ import type { Meal } from '@/lib/types';
 import { getRestaurantById } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { generateMealImage } from '@/ai/flows/generate-meal-image';
-import { Skeleton } from '@/components/ui/skeleton';
 
 const initialMenu = getRestaurantById('1')?.menu || [];
 const categories = ['Main Dish', 'Side Dish', 'Swallow', 'Soup', 'Drinks'];
@@ -32,6 +41,8 @@ export default function MenuManagementPage() {
   const [menuItems, setMenuItems] = useState<Meal[]>(initialMenu);
   const [isDialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Meal | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<Meal | null>(null);
   const { toast } = useToast();
 
   // State for AI image generation
@@ -102,7 +113,26 @@ export default function MenuManagementPage() {
     }
   };
 
+  const openDeleteDialog = (item: Meal) => {
+    setItemToDelete(item);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (itemToDelete) {
+        setMenuItems(menuItems.filter(item => item.id !== itemToDelete.id));
+        toast({
+            title: 'Item Deleted',
+            description: `${itemToDelete.name} has been removed from the menu.`,
+            variant: 'destructive',
+        });
+        setItemToDelete(null);
+        setIsDeleteDialogOpen(false);
+    }
+  };
+
   return (
+    <>
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold font-headline">Menu Management</h1>
@@ -145,7 +175,7 @@ export default function MenuManagementPage() {
                       <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                         <Edit className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => openDeleteDialog(item)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
@@ -219,5 +249,21 @@ export default function MenuManagementPage() {
         </DialogContent>
       </Dialog>
     </div>
+    <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete the menu item
+                    <span className="font-semibold"> {itemToDelete?.name}</span>.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={confirmDelete}>Delete</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }
