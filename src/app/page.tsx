@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="relative text-center py-20 px-4 bg-primary/10">
+      <section className="relative text-center py-20 px-4 bg-warm-gray-50 dark:bg-primary/10">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground bg-primary p-4 rounded-lg inline-block shadow-lg">Welcome to Foodie Go</h1>
           <p className="mt-4 text-lg md:text-xl text-foreground/80">
@@ -112,7 +112,7 @@ export default function Home() {
       </section>
       
       {/* Popular Restaurants */}
-      <section className="py-12 bg-primary/5">
+      <section className="py-12 bg-warm-gray-50 dark:bg-primary/5">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold mb-8 text-center font-headline">Popular Restaurants</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -136,7 +136,7 @@ export default function Home() {
       </section>
 
       {/* Smart Recommendations */}
-      <section className="py-12 bg-primary/5">
+      <section className="py-12 bg-warm-gray-50 dark:bg-primary/5">
         <div className="container mx-auto">
           <SmartRecommendationsSection />
         </div>
