@@ -114,7 +114,7 @@ export default function LoginPage() {
             </div>
           </CardContent>
            <CardFooter className="text-center text-xs text-muted-foreground justify-center">
-              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Nubenta Tech</a></p>
+              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Nubenta Technology</a></p>
           </CardFooter>
         </Card>
       </div>

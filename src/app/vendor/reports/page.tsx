@@ -182,7 +182,7 @@ export default function VendorReportsPage() {
 
                               {/* PDF Footer */}
                               <footer className="w-full text-center text-gray-400 text-xs pt-6 mt-auto border-t border-gray-100">
-                                  <p>Powered by <span className="font-bold text-primary">Nubenta Tech</span></p>
+                                  <p>Powered by <span className="font-bold text-primary">Nubenta Technology</span></p>
                               </footer>
                           </div>
                         </div>
