@@ -10,6 +10,17 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { MoreHorizontal, FileText, RefreshCw } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 const initialPayments = [
   { id: 'PAY-2024-001', customer: 'Adamu Bello', restaurant: 'Jollof & Co.', amount: 12500, status: 'Success', date: '2023-10-28' },
@@ -19,19 +30,48 @@ const initialPayments = [
   { id: 'PAY-2024-005', customer: 'Bello Sani', restaurant: 'Jollof & Co.', amount: 15000, status: 'Success', date: '2023-10-24' },
 ];
 
+type Payment = typeof initialPayments[0];
+
 const getStatusBadge = (status: string) => {
     switch (status) {
         case 'Success': return <Badge className="bg-green-500 hover:bg-green-600">Success</Badge>;
         case 'Pending': return <Badge className="bg-yellow-500 hover:bg-yellow-600">Pending</Badge>;
         case 'Failed': return <Badge variant="destructive">Failed</Badge>;
+        case 'Refunded': return <Badge className="bg-orange-500 hover:bg-orange-600">Refunded</Badge>;
         default: return <Badge>{status}</Badge>;
     }
 }
 
 export default function AdminPaymentsPage() {
     const [payments, setPayments] = useState(initialPayments);
+    const [paymentToRefund, setPaymentToRefund] = useState<Payment | null>(null);
+    const [isRefundDialogOpen, setIsRefundDialogOpen] = useState(false);
+    const { toast } = useToast();
+
+    const handleOpenRefundDialog = (payment: Payment) => {
+        setPaymentToRefund(payment);
+        setIsRefundDialogOpen(true);
+    };
+
+    const handleConfirmRefund = () => {
+        if (!paymentToRefund) return;
+
+        setPayments(payments.map(p => 
+            p.id === paymentToRefund.id ? { ...p, status: 'Refunded' } : p
+        ));
+        
+        toast({
+            title: 'Refund Processed',
+            description: `Payment ${paymentToRefund.id} has been successfully refunded.`,
+        });
+
+        setIsRefundDialogOpen(false);
+        setPaymentToRefund(null);
+    };
+
 
     return (
+        <>
         <div className="space-y-8 text-foreground">
             <div>
                 <h1 className="text-3xl font-bold font-headline">Payment Management</h1>
@@ -54,6 +94,7 @@ export default function AdminPaymentsPage() {
                                 <SelectItem value="success">Success</SelectItem>
                                 <SelectItem value="pending">Pending</SelectItem>
                                 <SelectItem value="failed">Failed</SelectItem>
+                                <SelectItem value="refunded">Refunded</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -88,7 +129,11 @@ export default function AdminPaymentsPage() {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuItem><FileText className="mr-2 h-4 w-4" />View Details</DropdownMenuItem>
-                                                <DropdownMenuItem><RefreshCw className="mr-2 h-4 w-4" />Issue Refund</DropdownMenuItem>
+                                                {payment.status === 'Failed' && (
+                                                    <DropdownMenuItem onClick={() => handleOpenRefundDialog(payment)}>
+                                                        <RefreshCw className="mr-2 h-4 w-4" />Issue Refund
+                                                    </DropdownMenuItem>
+                                                )}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -99,5 +144,20 @@ export default function AdminPaymentsPage() {
                 </CardContent>
             </Card>
         </div>
+        <AlertDialog open={isRefundDialogOpen} onOpenChange={setIsRefundDialogOpen}>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure you want to issue a refund?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                        This will refund <span className="font-bold">₦{paymentToRefund?.amount.toFixed(2)}</span> for transaction <span className="font-mono">{paymentToRefund?.id}</span>. This action cannot be undone.
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel onClick={() => setIsRefundDialogOpen(false)}>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleConfirmRefund}>Confirm Refund</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+        </>
     );
 }
