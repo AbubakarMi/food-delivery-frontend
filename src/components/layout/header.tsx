@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
 import { Skeleton } from '../ui/skeleton';
 import ThemeToggleButton from '../theme-toggle-button';
+import NotificationBell from '../notification-bell';
 
 export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
@@ -41,6 +42,7 @@ export default function Header() {
           
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggleButton />
+             <NotificationBell />
             <Button variant="ghost" size="icon" asChild>
                 <Link href="/favorites"><Heart /></Link>
             </Button>
@@ -63,6 +65,7 @@ export default function Header() {
           {/* Mobile Nav */}
           <div className="md:hidden flex items-center gap-2">
              <ThemeToggleButton />
+             <NotificationBell />
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -115,3 +118,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

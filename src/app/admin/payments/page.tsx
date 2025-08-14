@@ -29,6 +29,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { useNotifications } from '@/hooks/use-notifications';
+
 
 const initialPayments = [
   { id: 'PAY-2024-001', orderId: 'ORD-2024-001', customer: 'Adamu Bello', restaurant: 'Jollof & Co.', amount: 12500, status: 'Success', date: '2023-10-28', paymentMethod: 'Card (Visa **** 4242)' },
@@ -57,6 +59,8 @@ export default function AdminPaymentsPage() {
     const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
     const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
     const { toast } = useToast();
+    const { addNotification } = useNotifications();
+
 
     const handleOpenRefundDialog = (payment: Payment) => {
         setPaymentToRefund(payment);
@@ -74,6 +78,14 @@ export default function AdminPaymentsPage() {
             title: 'Refund Processed',
             description: `Payment ${paymentToRefund.id} has been successfully refunded.`,
         });
+
+        // Add a notification for the user
+        addNotification({
+            title: 'Order Refunded',
+            description: `Your refund of ₦${paymentToRefund.amount.toFixed(2)} for order ${paymentToRefund.orderId} has been processed.`,
+            href: '/account', // Link to account page where they can see payment history
+        });
+
 
         setIsRefundDialogOpen(false);
         setPaymentToRefund(null);
@@ -220,5 +232,7 @@ export default function AdminPaymentsPage() {
         </>
     );
 }
+
+    
 
     

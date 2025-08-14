@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import WelcomeDialog from '@/components/welcome-dialog';
 import { ThemeProvider } from 'next-themes';
+import { NotificationsProvider } from '@/hooks/use-notifications';
 
 function AppContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -61,14 +62,18 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="light"
             disableTransitionOnChange
         >
             <AuthProvider>
+              <NotificationsProvider>
                <AppContent>{children}</AppContent>
+              </NotificationsProvider>
             </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
+
+    
