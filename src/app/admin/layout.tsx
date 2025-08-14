@@ -171,7 +171,7 @@ export default function AdminLayout({
             </header>
             <main className="flex-grow">{children}</main>
             <footer className="text-center text-xs text-muted-foreground pt-8">
-              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Nubenta Tech</a></p>
             </footer>
           </div>
         </SidebarInset>
