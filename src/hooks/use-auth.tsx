@@ -34,7 +34,7 @@ const mockUsers: Record<string, User> = {
     'admin@example.com': {
         uid: 'mock-user-admin',
         email: 'admin@example.com',
-        displayName: 'Babban Admin',
+        displayName: 'Admin User',
         role: 'admin',
     }
 }
