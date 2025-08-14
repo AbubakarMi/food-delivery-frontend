@@ -16,6 +16,7 @@ import Link from 'next/link';
 import LogoutDialog from '@/components/logout-dialog';
 import { useToast } from '@/hooks/use-toast';
 import ThemeToggleButton from '@/components/theme-toggle-button';
+import NotificationBell from '@/components/notification-bell';
 
 const availableDeliveries = [
   { id: 'DEL001', restaurant: 'Jollof & Co.', destination: '123 Fagge St.', distance: '2.5 km' },
@@ -59,12 +60,13 @@ export default function RiderDashboardPage() {
               <p className="text-muted-foreground">Welcome back, {user?.displayName}!</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 mt-4 sm:mt-0">
+          <div className="flex items-center gap-2 mt-4 sm:mt-0">
              <div className="flex items-center gap-2">
                 <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
                 <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
              </div>
              <ThemeToggleButton />
+             <NotificationBell />
              <Button variant="outline" size="icon" asChild>
                 <Link href="/account">
                     <UserIcon className="h-5 w-5"/>

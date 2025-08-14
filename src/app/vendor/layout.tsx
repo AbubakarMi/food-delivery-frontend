@@ -31,6 +31,7 @@ import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
 import ThemeToggleButton from '@/components/theme-toggle-button';
+import NotificationBell from '@/components/notification-bell';
 
 function VendorSidebar() {
   const pathname = usePathname();
@@ -96,6 +97,11 @@ function VendorSidebar() {
             <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="Toggle Theme">
                    <ThemeToggleButton />
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Notifications">
+                   <NotificationBell />
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -167,7 +173,7 @@ export default function VendorLayout({
       <div className="flex min-h-screen bg-background">
         <VendorSidebar />
         <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
+          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col w-full">
             <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
                 <Link href="/vendor/dashboard" className="font-bold text-xl text-primary font-headline">
                     Vendor

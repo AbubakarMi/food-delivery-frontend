@@ -34,6 +34,7 @@ import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
 import ThemeToggleButton from '@/components/theme-toggle-button';
+import NotificationBell from '@/components/notification-bell';
 
 function AdminSidebar() {
   const pathname = usePathname();
@@ -103,6 +104,11 @@ function AdminSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Notifications">
+                    <NotificationBell />
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
                     <Link href="/account">
                         <UserIcon/>
@@ -160,7 +166,7 @@ export default function AdminLayout({
       <div className="flex min-h-screen bg-background">
         <AdminSidebar />
         <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
+          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col w-full">
             <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
                 <Link href="/admin/dashboard" className="font-bold text-xl text-primary font-headline">
                   Admin
