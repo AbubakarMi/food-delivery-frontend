@@ -9,8 +9,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const cartItems = [
-    { id: 'm1', name: 'Pizza Margherita', price: 6500, quantity: 1, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'margherita pizza' },
-    { id: 'm3', name: 'Gurasa da Tafarnuwa', price: 3000, quantity: 2, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'garlic bread' },
+    { id: 'm1', name: 'Jollof Rice & Chicken', price: 6500, quantity: 1, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'jollof rice' },
+    { id: 'm3', name: 'Beef Suya', price: 3000, quantity: 2, imageUrl: 'https://placehold.co/300x200', dataAiHint: 'beef suya' },
 ];
 
 export default function StickyCartPreview() {

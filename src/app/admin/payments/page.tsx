@@ -12,11 +12,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal, FileText, RefreshCw } from 'lucide-react';
 
 const initialPayments = [
-  { id: 'PAY-2024-001', customer: 'Adamu Bello', restaurant: 'Gidan Abinci Mai Dadi', amount: 12500, status: 'Success', date: '2023-10-28' },
-  { id: 'PAY-2024-002', customer: 'Fatima Garba', restaurant: 'Dandalin Kayan Ganye', amount: 8500, status: 'Success', date: '2023-10-27' },
-  { id: 'PAY-2024-003', customer: 'Musa Ibrahim', restaurant: 'Sarki Shawarma', amount: 7500, status: 'Failed', date: '2023-10-26' },
-  { id: 'PAY-2024-004', customer: 'Aisha Lawal', restaurant: 'Gidan Sushi', amount: 22000, status: 'Pending', date: '2023-10-25' },
-  { id: 'PAY-2024-005', customer: 'Bello Sani', restaurant: 'Gidan Abinci Mai Dadi', amount: 15000, status: 'Success', date: '2023-10-24' },
+  { id: 'PAY-2024-001', customer: 'Adamu Bello', restaurant: 'Jollof & Co.', amount: 12500, status: 'Success', date: '2023-10-28' },
+  { id: 'PAY-2024-002', customer: 'Fatima Garba', restaurant: 'The Suya Spot', amount: 8500, status: 'Success', date: '2023-10-27' },
+  { id: 'PAY-2024-003', customer: 'Musa Ibrahim', restaurant: 'Mama Put', amount: 7500, status: 'Failed', date: '2023-10-26' },
+  { id: 'PAY-2024-004', customer: 'Aisha Lawal', restaurant: 'Buka Specials', amount: 22000, status: 'Pending', date: '2023-10-25' },
+  { id: 'PAY-2024-005', customer: 'Bello Sani', restaurant: 'Jollof & Co.', amount: 15000, status: 'Success', date: '2023-10-24' },
 ];
 
 const getStatusBadge = (status: string) => {

@@ -10,6 +10,7 @@ import { AuthProvider, useAuth } from '@/hooks/use-auth';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import WelcomeDialog from '@/components/welcome-dialog';
+import { ThemeProvider } from 'next-themes';
 
 function AppInitializer({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,11 +23,6 @@ function AppInitializer({ children }: { children: React.ReactNode }) {
   const hideHeaderFooter = isAdmin || isVendor || isRider;
 
   useEffect(() => {
-    const theme = localStorage.getItem('theme') || 'light';
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-
     const justLoggedIn = sessionStorage.getItem('justLoggedIn');
     if (justLoggedIn && user) {
         setShowWelcome(true);
@@ -64,9 +60,16 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <AuthProvider>
-           <AppInitializer>{children}</AppInitializer>
-        </AuthProvider>
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+        >
+            <AuthProvider>
+               <AppInitializer>{children}</AppInitializer>
+            </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

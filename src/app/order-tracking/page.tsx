@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, Bike, CookingPot, Package, User, Loader2 } from "lucide-react";
 
 const steps = [
-    { name: "An Karba", icon: CheckCircle, status: "completed" },
-    { name: "Ana Hada wa", icon: CookingPot, status: "completed" },
-    { name: "An Dauko", icon: Bike, status: "active" },
-    { name: "An Kawo", icon: Package, status: "pending" },
+    { name: "Order Accepted", icon: CheckCircle, status: "completed" },
+    { name: "Preparing Food", icon: CookingPot, status: "completed" },
+    { name: "Out for Delivery", icon: Bike, status: "active" },
+    { name: "Delivered", icon: Package, status: "pending" },
 ];
 
 export default function OrderTrackingPage() {
@@ -115,11 +115,11 @@ export default function OrderTrackingPage() {
                                 <h4 className="font-semibold">Order Summary</h4>
                                 <div className="text-sm space-y-2">
                                     <div className="flex justify-between">
-                                        <span>Pizza Margherita x 1</span>
+                                        <span>Jollof Rice & Chicken x 1</span>
                                         <span>₦6500.00</span>
                                     </div>
                                     <div className="flex justify-between">
-                                        <span>Gurasa da Tafarnuwa x 2</span>
+                                        <span>Beef Suya x 2</span>
                                         <span>₦6000.00</span>
                                     </div>
                                     <Separator className="my-2"/>

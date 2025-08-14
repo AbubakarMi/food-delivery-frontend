@@ -25,7 +25,7 @@ import { getRestaurantById } from '@/lib/data';
 
 // Mock data for initial implementation
 const initialMenu = getRestaurantById('1')?.menu || [];
-const categories = ['Pizza', 'Appetizer', 'Main Course', 'Dessert', 'Drinks'];
+const categories = ['Main Dish', 'Side Dish', 'Swallow', 'Soup', 'Drinks'];
 
 export default function MenuManagementPage() {
   const [menuItems, setMenuItems] = useState<Meal[]>(initialMenu);

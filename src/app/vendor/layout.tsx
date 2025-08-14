@@ -30,6 +30,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
+import ThemeToggleButton from '@/components/theme-toggle-button';
 
 function VendorSidebar() {
   const pathname = usePathname();
@@ -92,6 +93,11 @@ function VendorSidebar() {
         <SidebarFooter>
           <Separator className="my-2" />
           <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Toggle Theme">
+                   <ThemeToggleButton />
+                </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
                 <Link href="/account">
