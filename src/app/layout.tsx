@@ -11,7 +11,7 @@ import { usePathname } from 'next/navigation';
 import WelcomeDialog from '@/components/welcome-dialog';
 import { ThemeProvider } from 'next-themes';
 
-function AppInitializer({ children }: { children: React.ReactNode }) {
+function AppContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user } = useAuth();
   const [showWelcome, setShowWelcome] = useState(false);
@@ -65,7 +65,7 @@ export default function RootLayout({
             disableTransitionOnChange
         >
             <AuthProvider>
-               <AppInitializer>{children}</AppInitializer>
+               <AppContent>{children}</AppContent>
             </AuthProvider>
         </ThemeProvider>
       </body>
