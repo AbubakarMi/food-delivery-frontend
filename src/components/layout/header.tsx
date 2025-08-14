@@ -3,36 +3,13 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChefHat, ShoppingCart, User, Menu, X, Heart, LogIn, PackageTrack, Moon, Sun } from 'lucide-react';
+import { ChefHat, ShoppingCart, User, Menu, X, Heart, LogIn, PackageTrack } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
 import { Skeleton } from '../ui/skeleton';
-
-function ThemeToggleButton() {
-  const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(storedTheme);
-    document.documentElement.classList.toggle('dark', storedTheme === 'dark');
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    document.documentElement.classList.toggle('dark', newTheme === 'dark');
-  };
-
-  return (
-    <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
-      <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-    </Button>
-  );
-}
-
+import ThemeToggleButton from '../theme-toggle-button';
+import NotificationBell from '../notification-bell';
 
 export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
@@ -65,6 +42,7 @@ export default function Header() {
           
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggleButton />
+             <NotificationBell />
             <Button variant="ghost" size="icon" asChild>
                 <Link href="/favorites"><Heart /></Link>
             </Button>
@@ -87,6 +65,7 @@ export default function Header() {
           {/* Mobile Nav */}
           <div className="md:hidden flex items-center gap-2">
              <ThemeToggleButton />
+             <NotificationBell />
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -139,3 +118,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

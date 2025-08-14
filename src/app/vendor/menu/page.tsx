@@ -6,35 +6,56 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { PlusCircle, Edit, Trash2 } from 'lucide-react';
+import { PlusCircle, Edit, Trash2, Wand2, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import type { Meal } from '@/lib/types';
 import { getRestaurantById } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+import { generateMealImage } from '@/ai/flows/generate-meal-image';
 
-// Mock data for initial implementation
 const initialMenu = getRestaurantById('1')?.menu || [];
-const categories = ['Pizza', 'Appetizer', 'Main Course', 'Dessert', 'Drinks'];
+const categories = ['Main Dish', 'Side Dish', 'Swallow', 'Soup', 'Drinks'];
 
 export default function MenuManagementPage() {
   const [menuItems, setMenuItems] = useState<Meal[]>(initialMenu);
   const [isDialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Meal | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<Meal | null>(null);
+  const { toast } = useToast();
+
+  // State for AI image generation
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [mealNameForGen, setMealNameForGen] = useState('');
+
 
   const handleEdit = (item: Meal) => {
     setEditingItem(item);
     setDialogOpen(true);
+    setGeneratedImageUrl(item.imageUrl);
+    setMealNameForGen(item.name);
   };
   
   const handleAddNew = () => {
@@ -45,16 +66,73 @@ export default function MenuManagementPage() {
   const handleDialogClose = () => {
     setDialogOpen(false);
     setEditingItem(null);
+    setGeneratedImageUrl(null);
+    setIsGeneratingImage(false);
+    setMealNameForGen('');
   };
   
   const handleSave = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Logic to save new/edited item will be implemented later
-    // For now, it just closes the dialog
+    const formData = new FormData(e.currentTarget);
+    const newMealData = {
+        id: editingItem?.id || `meal-${Date.now()}`,
+        name: formData.get('name') as string,
+        description: formData.get('description') as string,
+        price: parseFloat(formData.get('price') as string),
+        imageUrl: generatedImageUrl || editingItem?.imageUrl || 'https://placehold.co/300x200',
+        dataAiHint: (formData.get('name') as string).toLowerCase(),
+    };
+
+    if (editingItem) {
+        setMenuItems(menuItems.map(item => item.id === editingItem.id ? newMealData : item));
+        toast({ title: "Menu Item Updated", description: `${newMealData.name} has been successfully updated.` });
+    } else {
+        setMenuItems([...menuItems, newMealData]);
+        toast({ title: "Menu Item Added", description: `${newMealData.name} has been successfully added.` });
+    }
+
     handleDialogClose();
   };
 
+  const handleGenerateImage = async () => {
+    if (!mealNameForGen) {
+        toast({ title: "Meal name is required", description: "Please enter a name for the meal before generating an image.", variant: "destructive" });
+        return;
+    }
+    setIsGeneratingImage(true);
+    setGeneratedImageUrl(null);
+    try {
+        const imageUrl = await generateMealImage(mealNameForGen);
+        setGeneratedImageUrl(imageUrl);
+        toast({ title: "Image Generated!", description: "A new image has been created for your meal." });
+    } catch (error) {
+        console.error("Image generation failed:", error);
+        toast({ title: "Image Generation Failed", description: "Could not generate an image. Please try again.", variant: "destructive" });
+    } finally {
+        setIsGeneratingImage(false);
+    }
+  };
+
+  const openDeleteDialog = (item: Meal) => {
+    setItemToDelete(item);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = () => {
+    if (itemToDelete) {
+        setMenuItems(menuItems.filter(item => item.id !== itemToDelete.id));
+        toast({
+            title: 'Item Deleted',
+            description: `${itemToDelete.name} has been removed from the menu.`,
+            variant: 'destructive',
+        });
+        setItemToDelete(null);
+        setIsDeleteDialogOpen(false);
+    }
+  };
+
   return (
+    <>
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold font-headline">Menu Management</h1>
@@ -97,7 +175,7 @@ export default function MenuManagementPage() {
                       <Button variant="ghost" size="icon" onClick={() => handleEdit(item)}>
                         <Edit className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => openDeleteDialog(item)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
@@ -121,19 +199,19 @@ export default function MenuManagementPage() {
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="name" className="text-right">Name</Label>
-                <Input id="name" defaultValue={editingItem?.name || ''} className="col-span-3" />
+                <Input id="name" name="name" defaultValue={editingItem?.name || ''} className="col-span-3" onChange={(e) => setMealNameForGen(e.target.value)} />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="description" className="text-right">Description</Label>
-                <Textarea id="description" defaultValue={editingItem?.description || ''} className="col-span-3" />
+                <Textarea id="description" name="description" defaultValue={editingItem?.description || ''} className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="price" className="text-right">Price</Label>
-                <Input id="price" type="number" step="0.01" defaultValue={editingItem?.price || ''} className="col-span-3" />
+                <Input id="price" name="price" type="number" step="0.01" defaultValue={editingItem?.price || ''} className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="category" className="text-right">Category</Label>
-                <Select>
+                <Select name="category" defaultValue={editingItem ? 'Main Dish' : undefined}>
                     <SelectTrigger className="col-span-3">
                         <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
@@ -144,9 +222,23 @@ export default function MenuManagementPage() {
                     </SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="image" className="text-right">Image</Label>
-                <Input id="image" type="file" className="col-span-3" />
+               <div className="grid grid-cols-4 items-center gap-4">
+                <Label className="text-right">Image</Label>
+                <div className="col-span-3 space-y-2">
+                    <Button type="button" variant="outline" size="sm" onClick={handleGenerateImage} disabled={isGeneratingImage}>
+                        {isGeneratingImage ? <Loader2 className="mr-2 animate-spin"/> : <Wand2 className="mr-2"/>}
+                        Generate with AI
+                    </Button>
+                     <div className="h-40 w-full rounded-md border border-dashed flex items-center justify-center bg-muted/40">
+                        {isGeneratingImage && <Loader2 className="w-8 h-8 animate-spin text-muted-foreground"/>}
+                        {!isGeneratingImage && generatedImageUrl && (
+                            <Image src={generatedImageUrl} alt="Generated meal" width={160} height={160} className="rounded-md object-cover h-full w-full"/>
+                        )}
+                        {!isGeneratingImage && !generatedImageUrl && (
+                            <p className="text-xs text-muted-foreground">AI image will appear here</p>
+                        )}
+                    </div>
+                </div>
               </div>
             </div>
             <DialogFooter>
@@ -157,5 +249,21 @@ export default function MenuManagementPage() {
         </DialogContent>
       </Dialog>
     </div>
+    <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete the menu item
+                    <span className="font-semibold"> {itemToDelete?.name}</span>.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={confirmDelete}>Delete</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

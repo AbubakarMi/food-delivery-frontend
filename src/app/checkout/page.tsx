@@ -15,8 +15,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 
 const orderItems = [
-    { id: 1, name: "Pizza Margherita", price: 6500, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "pizza slice" },
-    { id: 2, name: "Gurasa da Tafarnuwa", price: 3000, quantity: 2, imageUrl: "https://placehold.co/100x100", dataAiHint: "garlic bread" },
+    { id: 1, name: "Jollof Rice & Chicken", price: 6500, quantity: 1, imageUrl: "https://placehold.co/100x100", dataAiHint: "jollof rice" },
+    { id: 2, name: "Beef Suya", price: 3000, quantity: 2, imageUrl: "https://placehold.co/100x100", dataAiHint: "beef suya" },
 ];
 
 export default function CheckoutPage() {
@@ -65,19 +65,19 @@ export default function CheckoutPage() {
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="address">Street Address</Label>
-                                    <Input id="address" placeholder="No 15, Gidan Biki" />
+                                    <Input id="address" placeholder="No 15, Victory Street" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="city">City</Label>
-                                    <Input id="city" placeholder="Kano" />
+                                    <Input id="city" placeholder="Lagos" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="zip">ZIP Code</Label>
-                                    <Input id="zip" placeholder="700212" />
+                                    <Input id="zip" placeholder="100212" />
                                 </div>
                                 <div className="space-y-2 md:col-span-2">
                                     <Label htmlFor="instructions">Delivery Instructions</Label>
-                                    <Textarea id="instructions" placeholder="e.g. A bar gidan, a kofar falo" />
+                                    <Textarea id="instructions" placeholder="e.g. Leave at the front door" />
                                 </div>
                             </CardContent>
                         </Card>

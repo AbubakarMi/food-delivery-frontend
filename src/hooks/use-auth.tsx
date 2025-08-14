@@ -22,7 +22,7 @@ const mockUsers: Record<string, User> = {
     'vendor@example.com': {
         uid: 'mock-user-vendor',
         email: 'vendor@example.com',
-        displayName: 'Gidan Abinci Mai Dadi',
+        displayName: 'Jollof & Co.',
         role: 'vendor',
     },
     'rider@example.com': {
@@ -34,7 +34,7 @@ const mockUsers: Record<string, User> = {
     'admin@example.com': {
         uid: 'mock-user-admin',
         email: 'admin@example.com',
-        displayName: 'Babban Admin',
+        displayName: 'Admin User',
         role: 'admin',
     }
 }
@@ -79,7 +79,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = useCallback((email: string, pass: string): User | null => {
     setLoading(true);
     // Any password is valid for now. Role is determined by email.
-    const userToLogin = mockUsers[email] || { ...mockUsers['customer@example.com'], email: email, displayName: "Sabon Aboki" };
+    const userToLogin = mockUsers[email] || { ...mockUsers['customer@example.com'], email: email, displayName: "New Friend" };
     
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signup = useCallback((email: string, pass: string) => {
     setLoading(true);
      // Any email/password is valid for now. New signups are always customers.
-    const userToLogin: User = { uid: `mock-user-${new Date().getTime()}`, email, displayName: 'Sabon Aboki', role: 'customer' };
+    const userToLogin: User = { uid: `mock-user-${new Date().getTime()}`, email, displayName: 'New Friend', role: 'customer' };
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userToLogin));
     setUser(userToLogin);
     setLoading(false);

@@ -14,13 +14,13 @@ import { Separator } from '@/components/ui/separator';
 import LogoutDialog from '@/components/logout-dialog';
 
 const addresses = [
-    { id: 1, type: 'Home', line1: 'No 15, Gidan Biki', city: 'Kano', zip: '700212' },
-    { id: 2, type: 'Work', line1: 'Shop 45, Kasuwar Rimi', city: 'Kano', zip: '700222' },
+    { id: 1, type: 'Home', line1: '15, Victory Street', city: 'Lagos', zip: '100212' },
+    { id: 2, type: 'Work', line1: 'Shop 45, Balogun Market', city: 'Lagos', zip: '100222' },
 ];
 
 const orderHistory = [
-    { id: 'ORD123', date: '2023-10-28', total: 12500, status: 'Delivered', restaurant: 'Gidan Abinci Mai Dadi' },
-    { id: 'ORD124', date: '2023-10-25', total: 8500, status: 'Delivered', restaurant: 'Dandalin Kayan Ganye' },
+    { id: 'ORD123', date: '2023-10-28', total: 12500, status: 'Delivered', restaurant: 'Jollof & Co.' },
+    { id: 'ORD124', date: '2023-10-25', total: 8500, status: 'Delivered', restaurant: 'The Suya Spot' },
 ];
 
 const paymentMethods = [

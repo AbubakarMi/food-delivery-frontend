@@ -30,6 +30,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
+import ThemeToggleButton from '@/components/theme-toggle-button';
+import NotificationBell from '@/components/notification-bell';
+import MobileHeader from '@/components/layout/mobile-header';
 
 function VendorSidebar() {
   const pathname = usePathname();
@@ -92,6 +95,16 @@ function VendorSidebar() {
         <SidebarFooter>
           <Separator className="my-2" />
           <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Toggle Theme">
+                   <ThemeToggleButton />
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Notifications">
+                   <NotificationBell />
+                </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip="Account" isActive={pathname === '/account'}>
                 <Link href="/account">
@@ -160,22 +173,15 @@ export default function VendorLayout({
     <SidebarProvider>
       <div className="flex min-h-screen bg-background">
         <VendorSidebar />
-        <SidebarInset>
+        <div className="flex-1 flex flex-col">
           <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col">
-            <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
-                <Link href="/vendor/dashboard" className="font-bold text-xl text-primary font-headline">
-                    Vendor
-                </Link>
-                <SidebarTrigger>
-                    <PanelLeft/>
-                </SidebarTrigger>
-            </header>
+            <MobileHeader title="Vendor" href="/vendor/dashboard" />
             <main className="flex-grow">{children}</main>
             <footer className="text-center text-xs text-muted-foreground pt-8">
-              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Devflux</a></p>
+              <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Nubenta Technology</a></p>
             </footer>
           </div>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   );

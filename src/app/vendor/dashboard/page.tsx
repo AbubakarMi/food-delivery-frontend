@@ -62,9 +62,9 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
+      <div className="grid gap-8 grid-cols-1">
         {/* Weekly Revenue Chart */}
-        <Card className="lg:col-span-4">
+        <Card>
           <CardHeader>
             <CardTitle as="h2">Weekly Revenue</CardTitle>
             <CardDescription>
@@ -137,7 +137,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Recent Orders */}
-        <Card className="lg:col-span-3">
+        <Card>
           <CardHeader>
             <CardTitle as="h2">Recent Orders</CardTitle>
             <CardDescription>A list of your most recent orders.</CardDescription>

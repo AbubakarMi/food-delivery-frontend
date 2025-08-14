@@ -13,9 +13,9 @@ const reportData = {
     totalOrders: 482,
     averageOrderValue: 17718.88,
     bestSellingItems: [
-        { name: "Margherita Pizza", quantity: 250 },
-        { name: "Pepperoni Pizza", quantity: 180 },
-        { name: "Garlic Bread", quantity: 350 },
+        { name: "Jollof Rice & Chicken", quantity: 250 },
+        { name: "Beef Suya", quantity: 180 },
+        { name: "Egusi Soup & Pounded Yam", quantity: 350 },
     ]
 }
 
@@ -126,7 +126,7 @@ export default function VendorReportsPage() {
                                       </div>
                                       <div>
                                         <h1 className="text-3xl font-bold text-primary">Vendor Sales Report</h1>
-                                        <p className="text-sm text-gray-500">Gidan Abinci Mai Dadi</p>
+                                        <p className="text-sm text-gray-500">Jollof & Co.</p>
                                       </div>
                                   </div>
                                   <div className="text-right">
@@ -182,7 +182,7 @@ export default function VendorReportsPage() {
 
                               {/* PDF Footer */}
                               <footer className="w-full text-center text-gray-400 text-xs pt-6 mt-auto border-t border-gray-100">
-                                  <p>Powered by <span className="font-bold text-primary">Devflux</span></p>
+                                  <p>Powered by <span className="font-bold text-primary">Nubenta Technology</span></p>
                               </footer>
                           </div>
                         </div>
