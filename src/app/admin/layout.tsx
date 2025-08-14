@@ -35,6 +35,7 @@ import { useToast } from '@/hooks/use-toast';
 import LogoutDialog from '@/components/logout-dialog';
 import ThemeToggleButton from '@/components/theme-toggle-button';
 import NotificationBell from '@/components/notification-bell';
+import MobileHeader from '@/components/layout/mobile-header';
 
 function AdminSidebar() {
   const pathname = usePathname();
@@ -165,22 +166,15 @@ export default function AdminLayout({
      <SidebarProvider>
       <div className="flex min-h-screen bg-background">
         <AdminSidebar />
-        <SidebarInset>
-          <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col w-full">
-            <header className="flex items-center justify-between md:hidden mb-4 border-b pb-4">
-                <Link href="/admin/dashboard" className="font-bold text-xl text-primary font-headline">
-                  Admin
-                </Link>
-                <SidebarTrigger>
-                    <PanelLeft/>
-                </SidebarTrigger>
-            </header>
+        <div className="flex-1 flex flex-col">
+          <div className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col">
+            <MobileHeader title="Admin" href="/admin/dashboard" />
             <main className="flex-grow">{children}</main>
             <footer className="text-center text-xs text-muted-foreground pt-8">
               <p>Powered by <a href="#" className="font-semibold text-primary hover:underline">Nubenta Technology</a></p>
             </footer>
           </div>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   );

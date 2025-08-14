@@ -46,10 +46,10 @@ export default function RiderDashboardPage() {
 
   return (
     <>
-    <div className="bg-primary/5 min-h-screen p-4 sm:p-6 lg:p-8">
-      <div className="container mx-auto">
+    <div className="bg-primary/5 min-h-screen">
+      <div className="container mx-auto p-4 sm:p-6 lg:p-8">
         {/* Header */}
-        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div className="flex items-center gap-4">
              <Avatar className="h-16 w-16 border-2 border-primary">
                 <AvatarImage src="https://placehold.co/100x100" data-ai-hint="rider avatar" />
@@ -60,23 +60,25 @@ export default function RiderDashboardPage() {
               <p className="text-muted-foreground">Welcome back, {user?.displayName}!</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 mt-4 sm:mt-0">
-             <div className="flex items-center gap-2">
-                <Label htmlFor="online-toggle" className="font-semibold text-lg">Go Online</Label>
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+             <div className="flex items-center gap-2 flex-grow sm:flex-grow-0">
+                <Label htmlFor="online-toggle" className="font-semibold text-lg whitespace-nowrap">Go Online</Label>
                 <Switch id="online-toggle" className="data-[state=checked]:bg-green-500" />
              </div>
-             <ThemeToggleButton />
-             <NotificationBell />
-             <Button variant="outline" size="icon" asChild>
-                <Link href="/account">
-                    <UserIcon className="h-5 w-5"/>
-                    <span className="sr-only">Account</span>
-                </Link>
-             </Button>
-             <Button variant="outline" size="icon" onClick={() => setShowLogoutDialog(true)}>
-                <Power className="h-5 w-5"/>
-                <span className="sr-only">Logout</span>
-            </Button>
+             <div className="flex items-center gap-1">
+                <ThemeToggleButton />
+                <NotificationBell />
+                <Button variant="outline" size="icon" asChild>
+                    <Link href="/account">
+                        <UserIcon className="h-5 w-5"/>
+                        <span className="sr-only">Account</span>
+                    </Link>
+                </Button>
+                <Button variant="outline" size="icon" onClick={() => setShowLogoutDialog(true)}>
+                    <Power className="h-5 w-5"/>
+                    <span className="sr-only">Logout</span>
+                </Button>
+             </div>
           </div>
         </header>
 
