@@ -9,14 +9,9 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'zod';
 import { searchMenuTool } from '../tools/menu-search-tool';
+import { OrderAssistantInput, OrderAssistantInputSchema, OrderAssistantOutput, OrderAssistantOutputSchema } from './order-assistant-types';
 
-export const OrderAssistantInputSchema = z.string();
-export type OrderAssistantInput = z.infer<typeof OrderAssistantInputSchema>;
-
-export const OrderAssistantOutputSchema = z.string();
-export type OrderAssistantOutput = z.infer<typeof OrderAssistantOutputSchema>;
 
 export async function orderAssistant(input: OrderAssistantInput): Promise<OrderAssistantOutput> {
     return orderAssistantFlow(input);
